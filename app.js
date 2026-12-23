@@ -167,6 +167,7 @@ V.study = () => {
     <div><a class="btn" href="${back}">Done</a>${left.length ? `<button class="btn alt gap" data-act="extra">Study all ${left.length} again</button>` : ""}</div>`;
   }
   const r = rec(c.id), d = today();
+  if (c.img && !T.open) new Image().src = c.img.f;    // ready before the answer opens
   const when = k => inDays(S.diff(d, S.rate(r, k, d, exam(), 0).due));
   return `<div class="top"><a class="ic lite" href="${back}" aria-label="Close">${I.close}</a><div class="prog" role="img" aria-label="${T.done} of ${T.total} finished"><i style="width:${100 * T.done / T.total}%"></i></div><span class="small num" style="min-width:52px;text-align:right">${T.done}/${T.total}</span>${undo}${markBtn(c)}</div>
   <section class="face" data-act="flip"><div class="qbox"><span class="tag">${TOPICS[c.topic]}, ${monthName(c.month)}</span><p class="q">${esc(c.q)}</p></div>
