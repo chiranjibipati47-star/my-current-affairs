@@ -23,7 +23,31 @@
      "u": "https://argusenglish.in/odisha/bali-jatra-2026-extended-till-december-3-after-record-rush"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "Bali Jatra begins on Kartika Purnima at Gadagadia Ghat, on the bank of the Mahanadi.",
+    "It remembers the Sadhabas, Odia sea traders who sailed to Bali, Java and Sumatra.",
+    "Boita Bandana: people float small boats with lamps. Boita means a large boat of old Kalinga."
+   ],
+   "factSources": [
+    {
+     "n": "Ministry of Culture, PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2100365"
+    },
+    {
+     "n": "Wikipedia: Boita Bandana",
+     "u": "https://en.wikipedia.org/wiki/Boita_Bandana"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-001-bali-jatra-gate-in-cuttack-w.webp",
+    "alt": "Bali Jatra gate in Cuttack with a large boat on top",
+    "w": 720,
+    "h": 480,
+    "by": "Aparna Mishra 55",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Baliyatra-Gate.jpg"
+   }
   },
   {
    "id": "2026-11-002",
@@ -43,7 +67,27 @@
      "u": "https://www.theresearchers.us/odisha-ocs-exam-unlimited-attempts/"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The Odisha Public Service Commission (OPSC) conducts this exam. Its office is in Cuttack.",
+    "OPSC was formed on 1 April 1949.",
+    "Articles 315 to 323 of the Constitution deal with Public Service Commissions."
+   ],
+   "factSources": [
+    {
+     "n": "Wikipedia: Odisha Public Service Commission",
+     "u": "https://en.wikipedia.org/wiki/Odisha_Public_Service_Commission"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-002-odisha-state-secretariat-bui.webp",
+    "alt": "Odisha State Secretariat building, Bhubaneswar",
+    "w": 720,
+    "h": 480,
+    "by": "Subhashish Panigrahi",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Odisha_state_secretariat_hall,_Bhubaneswar,_India.JPG"
+   }
   },
   {
    "id": "2026-11-003",
@@ -62,7 +106,31 @@
      "u": "https://www.uniindia.com/east-india/cabinet-odisha-upper-indravati-pumped-storage-project/240515"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The Indravati rises in Kalahandi district and joins the Godavari.",
+    "The existing Upper Indravati hydro power project at Mukhiguda, Kalahandi, is also 600 MW.",
+    "Pumped storage: water is pumped up when power is spare, and released to make power when demand is high."
+   ],
+   "factSources": [
+    {
+     "n": "Wikipedia: Indravati River",
+     "u": "https://en.wikipedia.org/wiki/Indravati_River"
+    },
+    {
+     "n": "CEEW: pumped storage",
+     "u": "https://www.ceew.in/pumped-storage-hydropower"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-003-indravati-reservoir-with-gre.webp",
+    "alt": "Indravati reservoir with green hills, Odisha",
+    "w": 720,
+    "h": 480,
+    "by": "Jogindra krishnaMajhi",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Indravati_reservoir_sanachhatarang_3.jpg"
+   }
   },
   {
    "id": "2026-11-004",
@@ -81,7 +149,31 @@
      "u": "https://www.orissapost.com/odisha-signs-mou-with-incois-for-beach-monitoring-system-in-puri/"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "INCOIS is in Hyderabad, under the Ministry of Earth Sciences.",
+    "It runs the Indian Tsunami Early Warning Centre, working since October 2007.",
+    "Puri's Golden Beach has the Blue Flag tag, first given in October 2020. The tag is given by FEE, Denmark."
+   ],
+   "factSources": [
+    {
+     "n": "INCOIS",
+     "u": "https://incois.gov.in/site/aboutus.jsp"
+    },
+    {
+     "n": "Odisha Tourism",
+     "u": "https://apps.odishatourism.gov.in/blog-detail/golden-beach-of-puri-gets-the-blue-flag-certfication"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-004-puri-beach-at-sunset.webp",
+    "alt": "Puri beach at sunset",
+    "w": 720,
+    "h": 480,
+    "by": "Arkadeep Meta",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Puri_Beach_at_Puri.jpg"
+   }
   },
   {
    "id": "2026-11-005",
@@ -102,7 +194,31 @@
      "d": "2026-11-10"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "Utkal University (1943) is the first university of Odisha. Its campus, Vani Vihar, is in Bhubaneswar.",
+    "Ravenshaw College, Cuttack, began in 1868 and became a university in 2006.",
+    "Dr Pranakrushna Parija was the first Vice-Chancellor of Utkal University."
+   ],
+   "factSources": [
+    {
+     "n": "Utkal University",
+     "u": "https://utkaluniversity.ac.in/history/"
+    },
+    {
+     "n": "Wikipedia: Ravenshaw University",
+     "u": "https://en.wikipedia.org/wiki/Ravenshaw_University"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-005-convention-centre-of-ravensh.webp",
+    "alt": "Convention Centre of Ravenshaw University, Cuttack",
+    "w": 720,
+    "h": 480,
+    "by": "V!C7OR10",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Ravenshaw_Convention_Centre,Ravenshaw_University,Cuttack.jpg"
+   }
   },
   {
    "id": "2026-11-006",
@@ -121,7 +237,35 @@
      "u": "https://www.thestatesman.com/bhubaneswar/odisha-expands-social-security-pension-coverage-to-41-8-lakh-scraps-beneficiary-quota-system-1503660996.html"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The scheme began on 1 January 2008 by joining two older pension schemes.",
+    "Madhusudan Das is known as Madhu Babu and Utkal Gourav. He was born in 1848 at Satyabhamapur, near Cuttack.",
+    "He founded Utkal Sammilani in 1903 to unite the Odia-speaking areas."
+   ],
+   "factSources": [
+    {
+     "n": "Odisha government: Madhusudan Das",
+     "u": "https://odisha.gov.in/odisha-profile/eminent-personalities/utkal-gourav-madhusudan-das"
+    },
+    {
+     "n": "Wikipedia: Madhu Babu Pension Yojana",
+     "u": "https://en.wikipedia.org/wiki/Madhu_Babu_Pension_Yojana"
+    },
+    {
+     "n": "Wikipedia: Madhusudan Das",
+     "u": "https://en.wikipedia.org/wiki/Madhusudan_Das"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-006-postage-stamp-of-madhusudan.webp",
+    "alt": "Postage stamp of Madhusudan Das",
+    "w": 400,
+    "h": 500,
+    "by": "Indian Postage Department",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:Madhu_babu_(Madhusudan_Das).jpg"
+   }
   },
   {
    "id": "2026-11-007",
@@ -141,7 +285,30 @@
      "u": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-bharat-renewable-energy-summit-expo-2026/"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The International Solar Alliance was launched by India and France at COP21, Paris, on 30 November 2015.",
+    "Its headquarters is in Gurugram, Haryana."
+   ],
+   "factSources": [
+    {
+     "n": "UNFCCC",
+     "u": "https://unfccc.int/news/international-solar-energy-alliance-launched-at-cop21"
+    },
+    {
+     "n": "Wikipedia: International Solar Alliance",
+     "u": "https://en.wikipedia.org/wiki/International_Solar_Alliance"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-007-bharat-mandapam-new-delhi.webp",
+    "alt": "Bharat Mandapam, New Delhi",
+    "w": 720,
+    "h": 480,
+    "by": "Ministry of Culture",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:Bharat_Mandapam_Morning_View.jpg"
+   }
   },
   {
    "id": "2026-11-008",
@@ -161,7 +328,30 @@
      "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&reg=3&lang=1"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "Viability Gap Funding is a government grant for projects that are useful but not profitable enough alone.",
+    "Tehri Pumped Storage Plant (1,000 MW), Uttarakhand, is India's first variable speed one. It is on the Bhagirathi."
+   ],
+   "factSources": [
+    {
+     "n": "Ministry of Power, PIB",
+     "u": "https://pib.gov.in/PressReleasePage.aspx?PRID=2133754"
+    },
+    {
+     "n": "THDC",
+     "u": "https://thdc.co.in/en/projects/hydro/tehri-pumped-storage-plant-unit-1-2"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-008-a-large-battery-storage-site.webp",
+    "alt": "A large battery storage site in the USA, seen from above",
+    "w": 720,
+    "h": 480,
+    "by": "blmcalifornia",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Desert_Sunlight_Battery_Energy_Storage_System_(52945816430).jpg"
+   }
   },
   {
    "id": "2026-11-009",
@@ -181,7 +371,31 @@
      "u": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-viksit-bharat-initiative-for-statistical-transformation-analytics-research-vistar-a-central-sector-scheme-for-the-period-2026-27-to-2030-31/"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "Statistics Day is 29 June, the birthday of P. C. Mahalanobis.",
+    "He set up the National Sample Survey.",
+    "The first Economic Census was in 1977 and the seventh in 2019."
+   ],
+   "factSources": [
+    {
+     "n": "Ministry of Statistics, PIB",
+     "u": "https://pib.gov.in/PressReleasePage.aspx?PRID=2140622"
+    },
+    {
+     "n": "Wikipedia: Indian economic census",
+     "u": "https://en.wikipedia.org/wiki/Indian_economic_census"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-009-p-c-mahalanobis-the-statisti.webp",
+    "alt": "P. C. Mahalanobis, the statistician",
+    "w": 400,
+    "h": 500,
+    "by": "Unknown author Unknown author",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Portrait_of_Prasanta_Chandra_Mahalanobis.webp"
+   }
   },
   {
    "id": "2026-11-010",
@@ -201,7 +415,26 @@
      "d": "2026-11-19"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "APEC was founded in 1989 at Canberra, Australia, by 12 economies.",
+    "Its secretariat is in Singapore."
+   ],
+   "factSources": [
+    {
+     "n": "APEC",
+     "u": "https://www.apec.org/faq"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-010-shenzhen-skyline-china.webp",
+    "alt": "Shenzhen skyline, China",
+    "w": 720,
+    "h": 480,
+    "by": "Charlie fong",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:The_panorama_of_Futian_Shenzhen.jpg"
+   }
   },
   {
    "id": "2026-11-011",
@@ -220,7 +453,31 @@
      "u": "https://indialegallive.com/constitutional-law-news/courts-news/justice-rajesh-bindal-takes-charge-as-nclat-chairperson/"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "NCLAT was set up from 1 June 2016 under Section 410 of the Companies Act, 2013.",
+    "It hears appeals against orders of the NCLT.",
+    "Appeals against NCLAT orders go to the Supreme Court."
+   ],
+   "factSources": [
+    {
+     "n": "Ministry of Corporate Affairs",
+     "u": "https://www.mca.gov.in/content/mca/global/en/about-us/affiliated-offices/nclat.html"
+    },
+    {
+     "n": "NCLAT",
+     "u": "https://nclat.nic.in/faqs"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-011-justice-rajesh-bindal.webp",
+    "alt": "Justice Rajesh Bindal",
+    "w": 400,
+    "h": 500,
+    "by": "Supreme Court of India",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:Justice_Rajesh_Bindal.jpg"
+   }
   },
   {
    "id": "2026-11-012",
@@ -240,7 +497,31 @@
      "d": "2026-11-28"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The first IFFI was held in Mumbai in 1952.",
+    "IFFI has been held in Goa since 2004.",
+    "The Golden Peacock is for the best film. The prize is ₹40 lakh."
+   ],
+   "factSources": [
+    {
+     "n": "IFFI",
+     "u": "https://www.iffigoa.org/about-iffi"
+    },
+    {
+     "n": "Wikipedia: International Film Festival of India",
+     "u": "https://en.wikipedia.org/wiki/International_Film_Festival_of_India"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-012-maquinez-palace-panaji-goa.webp",
+    "alt": "Maquinez Palace, Panaji, Goa",
+    "w": 720,
+    "h": 480,
+    "by": "Fredericknoronha",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Maquinez_Palace,_Campal,_Panjim,_Goa,_India.JPG"
+   }
   },
   {
    "id": "2026-11-013",
@@ -259,7 +540,31 @@
      "u": "https://www.indiasportshub.com/articles/india-beat-japan-4-1-to-win-record-extending-sixth-asian-champions-trophy-title-in-mohali"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The first Asian Champions Trophy was in 2011 at Ordos, China. India won it.",
+    "India has won 8 Olympic gold medals in men's hockey, the most by any team.",
+    "The last one was at Moscow in 1980."
+   ],
+   "factSources": [
+    {
+     "n": "Olympics.com",
+     "u": "https://olympics.com/en/news/how-indian-hockey-team-olympic-games-gold-medals"
+    },
+    {
+     "n": "Wikipedia: 2011 Men%27s Asian Champions Trophy",
+     "u": "https://en.wikipedia.org/wiki/2011_Men%27s_Asian_Champions_Trophy"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-013-india-men-s-hockey-team-at-t.webp",
+    "alt": "India men's hockey team at the 2023 World Cup, Odisha",
+    "w": 720,
+    "h": 480,
+    "by": "Government of Odisha",
+    "lic": "CC BY 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:2023-01-19_-_Hockey_World_Cup_-_India_v_Wales_-_2.jpg"
+   }
   },
   {
    "id": "2026-11-014",
@@ -279,7 +584,31 @@
      "d": "2026-11-17"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "SAFF is the South Asian Football Federation. It was formed in 1997 and its headquarters is in Dhaka.",
+    "It has 7 members: Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan and Sri Lanka.",
+    "The first championship was in 1993 at Lahore."
+   ],
+   "factSources": [
+    {
+     "n": "SAFF",
+     "u": "https://saffederation.org/about-us"
+    },
+    {
+     "n": "Wikipedia: South Asian Football Federation",
+     "u": "https://en.wikipedia.org/wiki/South_Asian_Football_Federation"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-014-india-playing-the-2018-saff.webp",
+    "alt": "India playing the 2018 SAFF Championship final at Dhaka",
+    "w": 720,
+    "h": 480,
+    "by": "Nahid Sultan",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:2018_SAFF_Championship_Final_(57).jpg"
+   }
   },
   {
    "id": "2026-11-015",
@@ -299,7 +628,31 @@
      "d": "2026-11-09"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The Booker Prize was first given in 1969.",
+    "Arundhati Roy (1997), Kiran Desai (2006) and Aravind Adiga (2008) are past winners from India.",
+    "International Booker: Geetanjali Shree in 2022 for Tomb of Sand, Banu Mushtaq in 2025 for Heart Lamp."
+   ],
+   "factSources": [
+    {
+     "n": "India TV",
+     "u": "https://www.indiatvnews.com/lifestyle/books-culture/booker-prize-list-of-past-indian-recipients-significance-and-all-you-need-to-know-about-it-2023-08-02-884443"
+    },
+    {
+     "n": "GKToday",
+     "u": "https://www.gktoday.in/booker-international-booker-and-literary-prizes/"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-015-m-john-harrison-the-author.webp",
+    "alt": "M. John Harrison, the author",
+    "w": 400,
+    "h": 500,
+    "by": "Virtual Futures",
+    "lic": "CC BY 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:M._John_Harrison_-_Virtual_Futures_Salon_-_1h25m15s.jpg"
+   }
   },
   {
    "id": "2026-11-016",
@@ -319,7 +672,31 @@
      "u": "https://theprint.in/india/india-test-fires-indigenously-developed-quasi-ballistic-missile-pralay-off-odisha-coast/3091782/"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "Abdul Kalam Island was called Wheeler Island. Odisha renamed it in September 2015.",
+    "It is in Bhadrak district.",
+    "DRDO was formed in 1958. Its headquarters is in New Delhi."
+   ],
+   "factSources": [
+    {
+     "n": "Business Standard",
+     "u": "https://www.business-standard.com/article/pti-stories/odisha-renames-wheler-island-as-abdul-kalam-island-115090401208_1.html"
+    },
+    {
+     "n": "DRDO",
+     "u": "https://drdo.gov.in/about-drdo"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-016-pralay-missile-launch-on-5-n.webp",
+    "alt": "Pralay missile launch on 5 November 2026",
+    "w": 400,
+    "h": 500,
+    "by": "Ministry of Defence",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:DRDO_successfully_conducted_flight_test_of_Pralay_ballistic_missile_on_November_5,_2026.jpg"
+   }
   },
   {
    "id": "2026-11-017",
@@ -344,7 +721,31 @@
      "d": "2026-11-23"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "COP means Conference of the Parties to the UN climate convention (UNFCCC), signed at Rio in 1992.",
+    "COP1 was in Berlin in 1995. India hosted COP8 in New Delhi in 2002.",
+    "The Paris Agreement was adopted at COP21 in 2015. The UNFCCC secretariat is in Bonn, Germany."
+   ],
+   "factSources": [
+    {
+     "n": "United Nations",
+     "u": "https://www.un.org/sustainabledevelopment/climate-negotiations-timeline/"
+    },
+    {
+     "n": "UNFCCC COP8",
+     "u": "https://unfccc.int/cop8/"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-017-old-harbour-of-antalya-turki.webp",
+    "alt": "Old harbour of Antalya, Türkiye",
+    "w": 720,
+    "h": 480,
+    "by": "REHBER0770",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Antalya_kalei%C3%A7i_2.jpg"
+   }
   },
   {
    "id": "2026-11-018",
@@ -365,7 +766,31 @@
      "d": "2026-11-30"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "The base year for GDP is now 2022-23. The older base year was 2011-12.",
+    "The new series was released on 27 February 2026.",
+    "Real GDP leaves out the effect of price rise. Nominal GDP includes it."
+   ],
+   "factSources": [
+    {
+     "n": "ThePrint",
+     "u": "https://theprint.in/economy/explainer-mospi-releases-new-gdp-series-with-base-year-2022-23/2865933"
+    },
+    {
+     "n": "PIB press note",
+     "u": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026227806401.pdf"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-018-bandra-worli-sea-link-and-mu.webp",
+    "alt": "Bandra-Worli Sea Link and Mumbai skyline",
+    "w": 720,
+    "h": 480,
+    "by": "Yoyosrk",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Mumbai_skyline_BWSL.jpg"
+   }
   },
   {
    "id": "2026-11-019",
@@ -385,7 +810,31 @@
      "d": "2026-11-15"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "Birsa Munda was born on 15 November 1875 at Ulihatu, now in Jharkhand.",
+    "He led the Ulgulan, which means revolt, against British rule.",
+    "He died in Ranchi jail on 9 June 1900. The Day was declared in 2021."
+   ],
+   "factSources": [
+    {
+     "n": "Cabinet decision, PM India",
+     "u": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-declaration-of-15th-november-as-janjatiya-gaurav-divas/"
+    },
+    {
+     "n": "Wikipedia: Birsa Munda",
+     "u": "https://en.wikipedia.org/wiki/Birsa_Munda"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-019-birsa-munda.webp",
+    "alt": "Birsa Munda",
+    "w": 400,
+    "h": 500,
+    "by": "Unknown photographer",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Birsa_Munda,_photograph_in_Roy_(1912-72).JPG"
+   }
   },
   {
    "id": "2026-11-020",
@@ -405,7 +854,31 @@
      "d": "2026-11-03"
     }
    ],
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "facts": [
+    "AIIMS Bhubaneswar began working in 2012.",
+    "It is one of six AIIMS built in the first phase of Pradhan Mantri Swasthya Suraksha Yojana (PMSSY).",
+    "The other five: Bhopal, Jodhpur, Patna, Raipur and Rishikesh."
+   ],
+   "factSources": [
+    {
+     "n": "Ministry of Health, PIB",
+     "u": "https://pib.gov.in/PressReleasePage.aspx?PRID=1602754"
+    },
+    {
+     "n": "Wikipedia: AIIMS Bhubaneswar",
+     "u": "https://en.wikipedia.org/wiki/AIIMS_Bhubaneswar"
+    }
+   ],
+   "img": {
+    "f": "img/2026-11-020-main-gate-of-aiims-bhubanesw.webp",
+    "alt": "Main gate of AIIMS Bhubaneswar",
+    "w": 720,
+    "h": 480,
+    "by": "Krupasindhu Muduli",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:AIIMS_Bhubaneswar_05.jpg"
+   }
   }
  ],
  "quick": [

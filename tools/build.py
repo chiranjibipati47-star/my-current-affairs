@@ -4,7 +4,7 @@ Run after any change:  python3 tools/build.py"""
 import json, re, sys, hashlib, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 TOPICS = "odisha odisha-schemes national central-schemes international appointments awards sports books science environment economy days obituaries".split()
-err, seen, months = [], {}, []
+err, seen, months, pics = [], {}, [], []
 for f in sorted((R/"data").glob("20??-??.json"), reverse=True):
     d = json.loads(f.read_text("utf8")); m = f.stem
     if d["month"] != m: err.append(f"{f.name}: wrong month")
@@ -24,6 +24,16 @@ for f in sorted((R/"data").glob("20??-??.json"), reverse=True):
         if len(c.get("sources", [])) < 2: print("note:", i, "has one source only")
         for s in c.get("sources", []):
             if not s["u"].startswith("https://") or not s.get("n"): bad("bad source")
+        fs = c.get("facts", [])
+        if not 1 <= len(fs) <= 4 or any(len(x) > 130 for x in fs): bad("needs 1 to 4 static facts, each up to 130 letters")
+        if not c.get("factSources") or any(not s["u"].startswith("https://") or not s.get("n") for s in c["factSources"]): bad("static facts need a source")
+        g = c.get("img")
+        if not g: print("note:", i, "has no picture")
+        else:
+            if not all(g.get(k) for k in ("f", "alt", "by", "lic", "w", "h")) or not g.get("u", "").startswith("https://commons.wikimedia.org/"): bad("picture needs file, alt, author, licence, size and Commons link")
+            elif not g["f"].startswith("img/") or not (R/g["f"]).is_file(): bad("picture file missing")
+            elif (R/g["f"]).stat().st_size > 60000: bad("picture over 60 KB")
+            else: pics.append(g["f"])
     for s in d["quick"]:
         if s["topic"] not in TOPICS: err.append(f"{m} quick: unknown topic")
     months.append(m)
@@ -36,5 +46,6 @@ for f in files: h.update(f.encode() + (R/f).read_bytes())
 sw = (R/"sw.js").read_text()
 sw = re.sub(r"const VERSION = .*", f'const VERSION = "{h.hexdigest()[:10]}";', sw)
 sw = re.sub(r"const FILES = .*", "const FILES = " + json.dumps(["./"] + files) + ";", sw)
+sw = re.sub(r"const PICS = .*", "const PICS = " + json.dumps(sorted(set(pics))) + ";", sw)
 (R/"sw.js").write_text(sw)
-print(f"OK: {len(seen)} cards, {len(months)} month(s), version {h.hexdigest()[:10]}")
+print(f"OK: {len(seen)} cards, {len(months)} month(s), {len(pics)} pictures, version {h.hexdigest()[:10]}")

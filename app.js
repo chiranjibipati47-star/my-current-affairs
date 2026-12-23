@@ -68,9 +68,12 @@ const link = f => "#/study?" + new URLSearchParams(Object.entries(f).filter(x =>
 const bar = s => `<div class="bar" role="img" aria-label="${s.strong} strong, ${s.seen - s.strong} learning, ${s.fresh} new">${s.strong ? `<i class="s" style="width:${100 * s.strong / s.all}%"></i>` : ""}${s.seen > s.strong ? `<i class="l" style="width:${100 * (s.seen - s.strong) / s.all}%"></i>` : ""}</div>`;
 const pill = k => k ? `<span class="pill num">${k} due</span>` : "";
 const top = (href, title = "") => `<div class="top"><a class="ic lite" href="${href}" aria-label="Back">${I.back}</a><span class="logo">${title}</span></div>`;
-const more = c => `<p>${esc(c.more)}</p><div class="src"><ul>${c.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.n)}</a>${s.d ? `, ${nice(s.d)}` : ""}</li>`).join("")}</ul>Event date: ${nice(c.date)}<br>Checked: ${nice(c.checked)}</div>`;
+const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+const pic = c => c.img ? `<img class="pic${c.img.h >= c.img.w ? " tall" : ""}" src="${esc(c.img.f)}" alt="${esc(c.img.alt)}" width="${c.img.w}" height="${c.img.h}" decoding="async">` : "";
+const facts = c => c.facts?.length ? `<div class="facts"><h3>Static facts</h3><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : "";
+const more = c => `<p>${esc(c.more)}</p>${facts(c)}<div class="src">News:<ul>${c.sources.map(s => `<li>${ext(s.u, s.n)}${s.d ? `, ${nice(s.d)}` : ""}</li>`).join("")}</ul>${c.factSources?.length ? `Static facts:<ul>${c.factSources.map(s => `<li>${ext(s.u, s.n)}</li>`).join("")}</ul>` : ""}${c.img ? `Picture: ${ext(c.img.u, c.img.by)}, ${esc(c.img.lic)}<br>` : ""}Event date: ${nice(c.date)}<br>Checked: ${nice(c.checked)}</div>`;
 const markBtn = c => { const on = !!rec(c.id)?.b; return `<button class="ic lite ${on ? "on" : ""}" data-act="mark" data-id="${c.id}" aria-pressed="${on}" aria-label="Bookmark">${I.mark}</button>`; };
-const cardList = cs => `<div class="list">${cs.map(c => `<details><summary><span>${esc(c.q)}</span>${I.down}</summary><div class="body"><div class="r"><span class="ans">${esc(c.a)}</span>${markBtn(c)}</div>${more(c)}</div></details>`).join("")}</div>`;
+const cardList = cs => `<div class="list">${cs.map(c => `<details><summary><span>${esc(c.q)}</span>${I.down}</summary><div class="body"><div class="r"><span class="ans">${esc(c.a)}</span>${markBtn(c)}</div>${pic(c).replace("<img ", '<img loading="lazy" ')}${more(c)}</div></details>`).join("")}</div>`;
 const studyBtn = (f, cs, label = "Study") => { const s = stat(cs); return `<a class="btn" href="${link(f)}">${label}${s.due ? `, ${s.due} due` : ""}</a>`; };
 
 /* ---------- pages ---------- */
@@ -120,7 +123,7 @@ let query = "";
 const results = () => {
   const w = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!w.length) return `<p class="empty">Type a name, place or scheme.</p>`;
-  const r = CARDS.filter(c => { const s = [c.q, c.a, c.more, TOPICS[c.topic], monthName(c.month)].join(" ").toLowerCase(); return w.every(x => s.includes(x)); });
+  const r = CARDS.filter(c => { const s = [c.q, c.a, c.more, ...(c.facts || []), TOPICS[c.topic], monthName(c.month)].join(" ").toLowerCase(); return w.every(x => s.includes(x)); });
   return r.length ? `<p class="small num" style="margin-bottom:10px">${n(r.length, "card")}</p>${cardList(r)}` : `<p class="empty">No card found. Try a shorter word.</p>`;
 };
 V.search = () => `<h1>Search</h1><input class="search" id="q" type="search" placeholder="Search cards" aria-label="Search cards" autocomplete="off" value="${esc(query)}"><div id="res">${results()}</div>`;
@@ -139,7 +142,7 @@ V.settings = () => {
   <h2>My progress</h2><p class="small">Progress is saved only on this device. ${P.backup ? `Last backup: ${nice(P.backup)}.` : "No backup yet."}</p>
   <div class="row2"><button class="btn" data-act="backup">Backup</button><button class="btn alt" data-act="restore">Restore</button></div><input type="file" id="file" hidden>
   <p class="small gap">Restore joins the backup with this device. For each card, the newer study is kept. Use it to move progress between your phone and iPad.</p>
-  <h2 id="help">How it works</h2><ol class="list steps"><li>Read the question and say the answer in your mind.</li><li>Tap the card to see the answer. Tap More for details and sources.</li><li>Tap Again if you forgot, Hard if it was difficult, Good if you knew it, Easy if it was very simple.</li><li>The app brings the card back at the right time. Come back each day and finish the Review cards first.</li></ol>
+  <h2 id="help">How it works</h2><ol class="list steps"><li>Read the question and say the answer in your mind.</li><li>Tap the card to see the answer. Tap More for details, static facts and sources.</li><li>Tap Again if you forgot, Hard if it was difficult, Good if you knew it, Easy if it was very simple.</li><li>The app brings the card back at the right time. Come back each day and finish the Review cards first.</li></ol>
   <h2>About the cards</h2><p class="small num">${n(CARDS.length, "card")} in ${n(MONTHS.length, "month")}. Sources and dates are under More on every card.</p>`;
 };
 
@@ -167,7 +170,7 @@ V.study = () => {
   const when = k => inDays(S.diff(d, S.rate(r, k, d, exam(), 0).due));
   return `<div class="top"><a class="ic lite" href="${back}" aria-label="Close">${I.close}</a><div class="prog" role="img" aria-label="${T.done} of ${T.total} finished"><i style="width:${100 * T.done / T.total}%"></i></div><span class="small num" style="min-width:52px;text-align:right">${T.done}/${T.total}</span>${undo}${markBtn(c)}</div>
   <section class="face" data-act="flip"><div class="qbox"><span class="tag">${TOPICS[c.topic]}, ${monthName(c.month)}</span><p class="q">${esc(c.q)}</p></div>
-  <div aria-live="polite">${T.open ? `<div class="abox"><p class="a">${esc(c.a)}</p><div class="more" data-act="none">${T.more ? more(c) : '<button class="chip" data-act="more">More</button>'}</div></div>` : ""}</div></section>
+  <div aria-live="polite">${T.open ? `<div class="abox"><div class="hero">${pic(c)}<p class="a">${esc(c.a)}</p></div><div class="more" data-act="none">${T.more ? more(c) : '<button class="chip" data-act="more">More and static facts</button>'}</div></div>` : ""}</div></section>
   ${T.open ? `<div class="rates">${["Again", "Hard", "Good", "Easy"].map((w, i) => `<button class="r${i + 1}" data-act="rate" data-r="${i + 1}">${w}<small class="num">${when(i + 1)}</small></button>`).join("")}</div>` : '<button class="btn show" data-act="flip">Show answer<span class="ic">' + I.go + '</span></button>'}
   <p class="keys">${T.open ? "Keys 1 to 4 also work" : "The space bar also works"}</p>`;
 };
@@ -295,6 +298,7 @@ if ("serviceWorker" in navigator) {
     reg.addEventListener("updatefound", () => { const w = reg.installing; w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offer(w); }); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
   }).catch(() => {});
+  navigator.serviceWorker.ready.then(reg => reg.active.postMessage("pictures"));   // save card pictures for offline use
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (going) location.reload(); });
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && day !== today()) { day = today(); if (route().page !== "study") draw(true); } });
