@@ -3,12 +3,15 @@ const TOPICS = { odisha: "Odisha news", "odisha-schemes": "Odisha government sch
   "central-schemes": "Central schemes", international: "International news and summits", appointments: "Appointments",
   awards: "Awards", sports: "Sports", books: "Books and authors", science: "Science, space and defence",
   environment: "Environment", economy: "Economy and reports", days: "Important days", obituaries: "Obituaries" };
+// Every-year facts live in their own file and their own groups, apart from the monthly topics.
+const YEARLY = "yearly", GROUPS = { "y-exercises": "Military exercises", "y-festivals": "Festivals", "y-organisations": "Organisations", "y-minerals": "Minerals" };
+const NAMES = { ...TOPICS, ...GROUPS }, topicsOf = m => Object.keys(m === YEARLY ? GROUPS : TOPICS);
 const KEY = "my-current-affairs:progress", KEEP = "my-current-affairs:previous", BROKEN = "my-current-affairs:unreadable";
 const $ = s => document.querySelector(s), S = window.SRS;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const today = () => S.fmt(new Date());
 const nice = (d, o) => S.parse(d).toLocaleDateString("en-IN", o || { day: "numeric", month: "long", year: "numeric" });
-const monthName = m => nice(m + "-01", { month: "long", year: "numeric" });
+const monthName = m => m === YEARLY ? "Every-year facts" : nice(m + "-01", { month: "long", year: "numeric" });
 const n = (x, w) => x + " " + w + (x === 1 ? "" : "s");
 const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I = { go: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'), out: svg('<path d="M7 17L17 7M8.500 7H17v8.500"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'),
@@ -51,7 +54,7 @@ const exam = () => P.settings.exam;
 let MONTHS = [], CARDS = [], QUICK = {}, SAMPLE = {};
 async function getData() {
   MONTHS = (await (await fetch("data/index.json")).json()).months;
-  const all = await Promise.all(MONTHS.map(async m => (await fetch(`data/${m}.json`)).json()));
+  const all = await Promise.all([...MONTHS, "every-year"].map(async m => (await fetch(`data/${m}.json`)).json()));
   all.forEach(d => { d.cards.forEach(c => c.month = d.month); QUICK[d.month] = d.quick; SAMPLE[d.month] = d.sample; });
   CARDS = all.flatMap(d => d.cards);
 }
@@ -71,7 +74,7 @@ const top = (href, title = "") => `<div class="top"><a class="ic lite" href="${h
 const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
 const pic = c => c.img ? `<img class="pic${c.img.h >= c.img.w ? " tall" : ""}" src="${esc(c.img.f)}" alt="${esc(c.img.alt)}" width="${c.img.w}" height="${c.img.h}" decoding="async">` : "";
 const facts = c => c.facts?.length ? `<div class="facts"><h3>Static facts</h3><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : "";
-const more = c => `<p>${esc(c.more)}</p>${facts(c)}<div class="src">News:<ul>${c.sources.map(s => `<li>${ext(s.u, s.n)}${s.d ? `, ${nice(s.d)}` : ""}</li>`).join("")}</ul>${c.factSources?.length ? `Static facts:<ul>${c.factSources.map(s => `<li>${ext(s.u, s.n)}</li>`).join("")}</ul>` : ""}${c.img ? `Picture: ${ext(c.img.u, c.img.by)}, ${esc(c.img.lic)}<br>` : ""}Event date: ${nice(c.date)}<br>Checked: ${nice(c.checked)}</div>`;
+const more = c => `<p>${esc(c.more)}</p>${facts(c)}<div class="src">${c.date ? "News" : "Sources"}:<ul>${c.sources.map(s => `<li>${ext(s.u, s.n)}${s.d ? `, ${nice(s.d)}` : ""}</li>`).join("")}</ul>${c.factSources?.length ? `Static facts:<ul>${c.factSources.map(s => `<li>${ext(s.u, s.n)}</li>`).join("")}</ul>` : ""}${c.img ? `Picture: ${ext(c.img.u, c.img.by)}, ${esc(c.img.lic)}<br>` : ""}${c.date ? `Event date: ${nice(c.date)}<br>` : ""}Checked: ${nice(c.checked)}</div>`;
 const markBtn = c => { const on = !!rec(c.id)?.b; return `<button class="ic lite ${on ? "on" : ""}" data-act="mark" data-id="${c.id}" aria-pressed="${on}" aria-label="Bookmark">${I.mark}</button>`; };
 const cardList = cs => `<div class="list">${cs.map(c => `<details><summary><span>${esc(c.q)}</span>${I.down}</summary><div class="body"><div class="r"><span class="ans">${esc(c.a)}</span>${markBtn(c)}</div>${pic(c).replace("<img ", '<img loading="lazy" ')}${more(c)}</div></details>`).join("")}</div>`;
 const studyBtn = (f, cs, label = "Study") => { const s = stat(cs); return `<a class="btn" href="${link(f)}">${label}${s.due ? `, ${s.due} due` : ""}</a>`; };
@@ -86,10 +89,10 @@ function overview(m) {
   const ready = s.due && nw ? `${n(s.due, "review")} and ${nw} new` : s.due ? n(s.due, "review") : nw ? n(nw, "new card") : "Nothing due now";
   return `<section class="over"><p class="t num">${n(s.all, "card")}</p><p class="num">${s.seen} studied, ${s.fresh} left</p>
   <div class="cols4 num">${col.map(([l, k], i) => `<div><b>${k}</b><span>${l}</span><i class="c${i + 1}" style="height:${k ? 24 + 82 * k / big : 8}px"></i></div>`).join("")}</div></section>
-  <a class="cta num" href="${link({ m })}"><span>${m ? "Study this month" : "Study everything mixed"}<small>${ready}</small></span><span class="ic" style="flex:none">${I.go}</span></a>`;
+  <a class="cta num" href="${link({ m })}"><span>${m === YEARLY ? "Study these facts" : m ? "Study this month" : "Study everything mixed"}<small>${ready}</small></span><span class="ic" style="flex:none">${I.go}</span></a>`;
 }
 function wheel(m) {
-  const ts = Object.keys(TOPICS).map(t => ({ t, s: stat(pick({ m, t })) })).filter(x => x.s.all);
+  const ts = topicsOf(m).map(t => ({ t, s: stat(pick({ m, t })) })).filter(x => x.s.all);
   if (!ts.length) return "";
   if (!ts.some(x => x.t === topic)) topic = ts[0].t;
   const now = ts.find(x => x.t === topic), step = 2 * Math.PI / ts.length, R = 152, r0 = 40;
@@ -97,12 +100,13 @@ function wheel(m) {
   const petal = (out, a, b) => { const g0 = 5.500 / r0, g1 = 5.500 / out; return `M${at(r0, a + g0)}L${at(out, a + g1)}A${out} ${out} 0 0 1 ${at(out, b - g1)}L${at(r0, b - g0)}Z`; };
   return `<section class="wheel"><p class="hd">Topics<small>Tap a petal</small></p><svg viewBox="0 0 330 330" role="group" aria-label="Topics">${ts.map(({ t, s }, i) => {
     const a = i * step, b = a + step, f = s.seen / s.all, full = f === 1, out = full ? R : r0 + (118 - r0) * f;
-    return `<g class="${t === topic ? "sel" : ""} ${full ? "full" : ""}" role="button" tabindex="0" data-act="topic" data-t="${t}" aria-pressed="${t === topic}" aria-label="${TOPICS[t]}, ${s.seen} of ${s.all} studied"><path class="bk" d="${petal(R, a, b)}"/>${f ? `<path class="fl" d="${petal(Math.max(out, r0 + 12), a, b)}"/>` : ""}<text transform="translate(${at(136, a + step / 2)})">${s.all}</text></g>`; }).join("")}</svg>
-  <a class="pick num" href="${m ? `#/m/${m}/${topic}` : link({ t: topic })}"><span>${TOPICS[topic]}<small>${now.s.seen} of ${now.s.all} studied${now.s.due ? `, ${now.s.due} due` : ""}</small></span><span class="ic" style="flex:none">${I.go}</span></a></section>`;
+    return `<g class="${t === topic ? "sel" : ""} ${full ? "full" : ""}" role="button" tabindex="0" data-act="topic" data-t="${t}" aria-pressed="${t === topic}" aria-label="${NAMES[t]}, ${s.seen} of ${s.all} studied"><path class="bk" d="${petal(R, a, b)}"/>${f ? `<path class="fl" d="${petal(Math.max(out, r0 + 12), a, b)}"/>` : ""}<text transform="translate(${at(136, a + step / 2)})">${s.all}</text></g>`; }).join("")}</svg>
+  <a class="pick num" href="${m ? `#/m/${m}/${topic}` : link({ t: topic })}"><span>${NAMES[topic]}<small>${now.s.seen} of ${now.s.all} studied${now.s.due ? `, ${now.s.due} due` : ""}</small></span><span class="ic" style="flex:none">${I.go}</span></a></section>`;
 }
-const chips = m => `<nav class="chips" aria-label="Months"><a href="#/" ${m ? "" : 'aria-current="page"'}>All months</a>${MONTHS.map(x => `<a href="#/m/${x}" ${x === m ? 'aria-current="page"' : ""}>${monthName(x)}</a>`).join("")}</nav>`;
-const topicList = m => `<h2>All topics</h2><div class="list">${Object.keys(TOPICS).map(t => { const c = pick({ m, t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="${m ? `#/m/${m}/${t}` : link({ t })}"><span class="g">${TOPICS[t]}</span>${pill(x.due)}<span class="small num">${x.seen}/${x.all}</span>${I.next}</a>`; }).join("")}</div>`;
+const chips = m => `<nav class="chips" aria-label="Months"><a href="#/" ${m ? "" : 'aria-current="page"'}>All months</a>${MONTHS.map(x => `<a href="#/m/${x}" ${x === m ? 'aria-current="page"' : ""}>${monthName(x)}</a>`).join("")}<a href="#/m/yearly" ${m === YEARLY ? 'aria-current="page"' : ""}>Every-year facts</a></nav>`;
+const topicList = m => `<h2>All topics</h2><div class="list">${topicsOf(m).map(t => { const c = pick({ m, t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="${m ? `#/m/${m}/${t}` : link({ t })}"><span class="g">${NAMES[t]}</span>${pill(x.due)}<span class="small num">${x.seen}/${x.all}</span>${I.next}</a>`; }).join("")}</div>`;
 const tile = (c, href, b, l, s) => `<a class="tile ${c} num" href="${href}">${I.out}<b>${b}</b><span>${l}<small>${s}</small></span></a>`;
+const box = m => { const x = stat(pick({ m })); return `<a class="month" href="#/m/${m}"><div class="hd">${monthName(m)}${pill(x.due)}</div>${bar(x)}<div class="small num">${x.seen} of ${x.all} studied, ${x.strong} strong</div></a>`; };
 V.home = () => {
   const s = stat(CARDS), d = S.diff(today(), exam()), w = pick({ only: "weak" }).length, b = pick({ only: "saved" }).length;
   const hi = s.due ? `You have ${n(s.due, "card")} to review today.` : s.fresh ? "Ready to learn some new cards?" : "All done for today. Well done!";
@@ -110,20 +114,21 @@ V.home = () => {
   <h1 class="num">${hi}</h1>${chips()}
   <div class="two"><div>${overview()}<div class="tiles">${tile("b", "#/settings", d > 0 ? n(d, "day") : "Over", "To the exam", d > 0 ? nice(exam(), { day: "numeric", month: "short", year: "numeric" }) : "Change the date")}${MONTHS[0] ? tile("g", `#/m/${MONTHS[0]}/quick`, "1 page", "Quick read", monthName(MONTHS[0])) : ""}${tile("w", "#/saved", w, "Weak cards", w ? "Study them again" : "None now")}${tile("b", "#/saved", b, "Bookmarks", b ? "Cards you kept" : "None yet")}</div>
   ${s.seen ? "" : '<a class="help" href="#/settings/help">New here? See how it works</a>'}</div>
-  <div>${wheel()}<h2>Months</h2><div class="months">${MONTHS.map(m => { const x = stat(pick({ m })); return `<a class="month" href="#/m/${m}"><div class="hd">${monthName(m)}${pill(x.due)}</div>${bar(x)}<div class="small num">${x.seen} of ${x.all} studied, ${x.strong} strong</div></a>`; }).join("")}</div></div></div>${topicList()}`;
+  <div>${wheel()}<h2>Months</h2><div class="months">${MONTHS.map(box).join("")}</div><h2>Every year</h2><div class="months">${box(YEARLY)}</div></div></div>${topicList()}`;
 };
 V.m = (m, t) => {
-  if (!MONTHS.includes(m)) return V.home();
-  if (t === "quick") return `${top("#/m/" + m)}<h1>Quick read</h1><p class="sub">${monthName(m)}</p><div class="quick">${QUICK[m].map(s => `<section><h2>${TOPICS[s.topic]}</h2><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`).join("")}</div>`;
-  if (t && TOPICS[t]) { const cs = pick({ m, t }); return `${top("#/m/" + m)}<h1>${TOPICS[t]}</h1><p class="sub num">${monthName(m)}, ${n(cs.length, "card")}</p><div style="margin:18px 0">${studyBtn({ m, t }, cs)}</div>${cardList(cs)}`; }
-  return `${top("#/")}<h1>${monthName(m)}</h1>${SAMPLE[m] ? '<p class="sub">Sample cards</p>' : ""}${chips(m)}
-  <div class="two"><div>${overview(m)}<div class="tiles" style="grid-template-columns:1fr">${tile("g", `#/m/${m}/quick`, "Quick read", "The whole month on one page", "For last-minute revision")}</div></div><div>${wheel(m)}</div></div>${topicList(m)}`;
+  const y = m === YEARLY;
+  if (!y && !MONTHS.includes(m)) return V.home();
+  if (t === "quick" && !y) return `${top("#/m/" + m)}<h1>Quick read</h1><p class="sub">${monthName(m)}</p><div class="quick">${QUICK[m].map(s => `<section><h2>${TOPICS[s.topic]}</h2><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  if (topicsOf(m).includes(t)) { const cs = pick({ m, t }); return `${top("#/m/" + m)}<h1>${NAMES[t]}</h1><p class="sub num">${monthName(m)}, ${n(cs.length, "card")}</p><div style="margin:18px 0">${studyBtn({ m, t }, cs)}</div>${cardList(cs)}`; }
+  return `${top("#/")}<h1>${monthName(m)}</h1>${y ? '<p class="sub">Facts that come back in the news every year</p>' : SAMPLE[m] ? '<p class="sub">Sample cards</p>' : ""}${chips(m)}
+  <div class="two"><div>${overview(m)}${y ? "" : `<div class="tiles" style="grid-template-columns:1fr">${tile("g", `#/m/${m}/quick`, "Quick read", "The whole month on one page", "For last-minute revision")}</div>`}</div><div>${wheel(m)}</div></div>${topicList(m)}`;
 };
 let query = "";
 const results = () => {
   const w = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!w.length) return `<p class="empty">Type a name, place or scheme.</p>`;
-  const r = CARDS.filter(c => { const s = [c.q, c.a, c.more, ...(c.facts || []), TOPICS[c.topic], monthName(c.month)].join(" ").toLowerCase(); return w.every(x => s.includes(x)); });
+  const r = CARDS.filter(c => { const s = [c.q, c.a, c.more, ...(c.facts || []), NAMES[c.topic], monthName(c.month)].join(" ").toLowerCase(); return w.every(x => s.includes(x)); });
   return r.length ? `<p class="small num" style="margin-bottom:10px">${n(r.length, "card")}</p>${cardList(r)}` : `<p class="empty">No card found. Try a shorter word.</p>`;
 };
 V.search = () => `<h1>Search</h1><input class="search" id="q" type="search" placeholder="Search cards" aria-label="Search cards" autocomplete="off" value="${esc(query)}"><div id="res">${results()}</div>`;
@@ -143,7 +148,7 @@ V.settings = () => {
   <div class="row2"><button class="btn" data-act="backup">Backup</button><button class="btn alt" data-act="restore">Restore</button></div><input type="file" id="file" hidden>
   <p class="small gap">Restore joins the backup with this device. For each card, the newer study is kept. Use it to move progress between your phone and iPad.</p>
   <h2 id="help">How it works</h2><ol class="list steps"><li>Read the question and say the answer in your mind.</li><li>Tap the card to see the answer. Tap More for details, static facts and sources.</li><li>Tap Again if you forgot, Hard if it was difficult, Good if you knew it, Easy if it was very simple.</li><li>The app brings the card back at the right time. Come back each day and finish the Review cards first.</li></ol>
-  <h2>About the cards</h2><p class="small num">${n(CARDS.length, "card")} in ${n(MONTHS.length, "month")}. Sources and dates are under More on every card.</p>`;
+  <h2>About the cards</h2><p class="small num">${n(CARDS.length, "card")}: ${n(MONTHS.length, "month")} and the every-year facts. Sources and dates are under More on every card.</p>`;
 };
 
 /* ---------- study ---------- */
@@ -170,7 +175,7 @@ V.study = () => {
   if (c.img && !T.open) new Image().src = c.img.f;    // ready before the answer opens
   const when = k => inDays(S.diff(d, S.rate(r, k, d, exam(), 0).due));
   return `<div class="top"><a class="ic lite" href="${back}" aria-label="Close">${I.close}</a><div class="prog" role="img" aria-label="${T.done} of ${T.total} finished"><i style="width:${100 * T.done / T.total}%"></i></div><span class="small num" style="min-width:52px;text-align:right">${T.done}/${T.total}</span>${undo}${markBtn(c)}</div>
-  <section class="face" data-act="flip"><div class="qbox"><span class="tag">${TOPICS[c.topic]}, ${monthName(c.month)}</span><p class="q">${esc(c.q)}</p></div>
+  <section class="face" data-act="flip"><div class="qbox"><span class="tag">${NAMES[c.topic]}, ${monthName(c.month)}</span><p class="q">${esc(c.q)}</p></div>
   <div aria-live="polite">${T.open ? `<div class="abox"><div class="hero">${pic(c)}<p class="a">${esc(c.a)}</p></div><div class="more" data-act="none">${T.more ? more(c) : '<button class="chip" data-act="more">More and static facts</button>'}</div></div>` : ""}</div></section>
   ${T.open ? `<div class="rates">${["Again", "Hard", "Good", "Easy"].map((w, i) => `<button class="r${i + 1}" data-act="rate" data-r="${i + 1}">${w}<small class="num">${when(i + 1)}</small></button>`).join("")}</div>` : '<button class="btn show" data-act="flip">Show answer<span class="ic">' + I.go + '</span></button>'}
   <p class="keys">${T.open ? "Keys 1 to 4 also work" : "The space bar also works"}</p>`;
@@ -207,6 +212,7 @@ function draw(keep) {
   const cur = r.page === "m" ? "home" : r.page;
   $("#tabs").innerHTML = [["home", "", "Home", I.home], ["search", "search", "Search", I.search], ["saved", "saved", "Saved", I.mark], ["settings", "settings", "Settings", I.gear]]
     .map(([k, h, l, i]) => `<a href="#/${h}" ${k === cur ? 'aria-current="page"' : ""}>${i}${l}</a>`).join("");
+  const chip = $(".chips [aria-current]"); if (chip) chip.parentNode.scrollLeft = chip.offsetLeft - 20;
   scrollTo(0, keep && r.page !== "study" ? y : 0);
   if (!keep && r.args[0] === "help") $("#help").scrollIntoView();
 }

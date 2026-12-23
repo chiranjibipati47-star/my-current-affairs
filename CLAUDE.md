@@ -19,5 +19,12 @@ Personal OSSC CGL current affairs flashcard web app (plain HTML, CSS and JS) for
 - `quick` is the one-page Quick read. Keep it to about 30 to 40 short lines for a full month.
 - `sample: true` marks an unfinished month. Remove it when the month is complete.
 
+## Every-year facts: data/every-year.json
+- A separate section for facts that repeat or do not change: military exercises and partner countries, yearly festivals, organisations, minerals and more. Never mix them into the monthly files. News from a monthly PDF goes into that month's file.
+- The owner's yearly PDF is only a road map of topics. Never copy it. It has mistakes, so check every fact on the web.
+- Ask for the part that stays true (partner country, state, dates, headquarters). Put the latest edition in `more` with its year, and update it when a new edition is held.
+- Ids are `yearly-001`, `yearly-002` and so on. There is no `date`, only `checked`. All sources go in `sources`. The other rules for cards and pictures are the same.
+- Groups are listed in `GROUPS` in both `app.js` and `tools/build.py`.
+
 ## After any change
 `python3 tools/build.py` checks the cards and sets the offline version. `node tools/test-srs.js` checks the scheduling.

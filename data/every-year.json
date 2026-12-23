@@ -1,0 +1,806 @@
+{
+ "month": "yearly",
+ "cards": [
+  {
+   "id": "yearly-001",
+   "topic": "y-exercises",
+   "q": "With which country does India hold the army exercise Surya Kiran?",
+   "a": "Nepal",
+   "more": "It is held every year in India and Nepal by turns. The 20th edition was at Saljhandi, Nepal, from 25 November to 8 December 2026.",
+   "facts": [
+    "Surya Kiran is also the name of the Indian Air Force's aerobatic display team."
+   ],
+   "sources": [
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/20th-edition-of-india-nepal-joint-military-exercise-surya-kiran-begins-in-nepal/"
+    },
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/india-nepal-joint-military-exercise-suryakiran-concludes/"
+    },
+    {
+     "n": "Wikimedia Commons, aerobatic team",
+     "u": "https://commons.wikimedia.org/wiki/Category:Surya_Kiran"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-nepal-flag.webp",
+    "alt": "The flag of Nepal",
+    "w": 720,
+    "h": 480,
+    "by": "Drawn by Pumbaa80, Achim1999",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg"
+   }
+  },
+  {
+   "id": "yearly-002",
+   "topic": "y-exercises",
+   "q": "Mitra Shakti is a joint army exercise of India and which country?",
+   "a": "Sri Lanka",
+   "more": "It is held every year, in the two countries by turns. The 11th edition was at Belagavi, Karnataka, in 2025. The 12th was at Maduru Oya, Sri Lanka, from 13 to 26 November 2026.",
+   "facts": [
+    "SLINEX is the navy exercise of India and Sri Lanka."
+   ],
+   "sources": [
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/india-sri-lanka-military-exercise-mitra-shakti-concludes/"
+    },
+    {
+     "n": "PIB, on GlobalSecurity",
+     "u": "https://www.globalsecurity.org/wmd/library/news/india/2025/india-251110-india-pib03.htm"
+    },
+    {
+     "n": "Wikimedia Commons, SLINEX",
+     "u": "https://commons.wikimedia.org/wiki/Category:SLINEX"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-mitra-shakti.webp",
+    "alt": "Indian and Sri Lankan soldiers together at Mitra Shakti 2015",
+    "w": 720,
+    "h": 480,
+    "by": "Ministry of Defence",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:A_Group_photo_of_Indian-Sri_Lankan_Army_during_Joint_Training_Exercise-Mitra_Shakti-2015_at_Aundh_Military_Camp,_in_Pune_on_October_12,_2015.jpg"
+   }
+  },
+  {
+   "id": "yearly-003",
+   "topic": "y-exercises",
+   "q": "Garuda Shakti is a special forces exercise of India and which country?",
+   "a": "Indonesia",
+   "more": "The two countries host it by turns. In December 2025 it was at Bakloh, Himachal Pradesh. In 2026 it was at Banyuwangi, East Java, Indonesia.",
+   "facts": [
+    "Kopassus is the special forces unit of the Indonesian Army.",
+    "Samudra Shakti is the navy exercise of India and Indonesia."
+   ],
+   "sources": [
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/indian-and-indonesian-special-forces-begin-garuda-shakti-2026-validation-exercise-in-east-java/"
+    },
+    {
+     "n": "The Statesman",
+     "u": "https://www.thestatesman.com/india/10th-edition-of-garuda-shakti-joint-special-forces-exercise-kicks-off-at-bakloh-1503521569.html"
+    },
+    {
+     "n": "Republic World",
+     "u": "https://republicworld.com/defence/global-defence-news/indian-special-forces-join-indonesian-kopassus-for-joint-exercise-garud-shakti-24-in-jakarta"
+    },
+    {
+     "n": "Wikimedia Commons, Samudra Shakti",
+     "u": "https://commons.wikimedia.org/wiki/File:Samudra_Shakti_2021_01.jpg"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-garuda-shakti.webp",
+    "alt": "Indian and Indonesian soldiers at Garuda Shakti 2022",
+    "w": 720,
+    "h": 480,
+    "by": "Government of India",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:GarudaShakti_2022.jpg"
+   }
+  },
+  {
+   "id": "yearly-004",
+   "topic": "y-exercises",
+   "q": "Yudh Abhyas is a joint army exercise of India and which country?",
+   "a": "United States of America",
+   "more": "It has been held every year since 2004. The 22nd edition was from 15 to 28 September 2026 at Auli in Uttarakhand and Mahajan in Rajasthan.",
+   "facts": [
+    "Mahajan Field Firing Range is in Rajasthan.",
+    "Auli is in Uttarakhand."
+   ],
+   "sources": [
+    {
+     "n": "US Army",
+     "u": "https://www.army.mil/article/295425/us_indian_armies_open_exercise_yudh_abhyas_2026"
+    },
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/india-us-joint-military-exercise-yudh-abhyas-begins-at-auli-in-uttarakhand-mahajan-field-firing-range-in-rajasthan/"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-yudh-abhyas.webp",
+    "alt": "Indian and US soldiers training together at Yudh Abhyas 2013",
+    "w": 720,
+    "h": 480,
+    "by": "Sgt. Michael J. MacLeod",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Yudh_Abhyas_2013_(1).JPG"
+   }
+  },
+  {
+   "id": "yearly-005",
+   "topic": "y-exercises",
+   "q": "Which four countries take part in the naval exercise Malabar?",
+   "a": "India, USA, Japan and Australia",
+   "more": "It began in 1992 as an exercise of India and the USA. Japan became a permanent member in 2015. Australia joined again in 2020.",
+   "facts": [
+    "These same four countries form the Quad.",
+    "Malabar is a navy exercise, not an army one."
+   ],
+   "sources": [
+    {
+     "n": "US Indo-Pacific Command",
+     "u": "https://www.pacom.mil/Media/News/News-Articles/Article/2404275/india-hosts-japan-australia-us-in-naval-exercise-malabar-2020/"
+    },
+    {
+     "n": "US Pacific Fleet",
+     "u": "https://www.cpf.navy.mil/Newsroom/News/Article/4339470/guam-hosts-australia-india-japan-us-forces-in-exercise-malabar-2025/"
+    },
+    {
+     "n": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/Malabar_(naval_exercise)"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-malabar.webp",
+    "alt": "Warships of five countries sailing together at Malabar 2007",
+    "w": 720,
+    "h": 480,
+    "by": "U.S. Navy",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Malabar_07-2_exercise.jpg"
+   }
+  },
+  {
+   "id": "yearly-006",
+   "topic": "y-exercises",
+   "q": "Varuna is a naval exercise of India and which country?",
+   "a": "France",
+   "more": "The two navies have trained together since 1993, and the name Varuna was given in 2001. The 24th edition was at Toulon, France, and ended on 28 September 2026.",
+   "facts": [
+    "Charles de Gaulle is the French Navy's nuclear-powered aircraft carrier."
+   ],
+   "sources": [
+    {
+     "n": "PIB, on GlobalSecurity",
+     "u": "https://www.globalsecurity.org/wmd/library/news/india/2023/india-230116-india-pib01.htm"
+    },
+    {
+     "n": "Manorama Yearbook",
+     "u": "https://www.manoramayearbook.in/current-affairs/india/2026/10/03/india-france-varuna-naval-exercise.html"
+    },
+    {
+     "n": "Wikimedia Commons, Charles de Gaulle",
+     "u": "https://commons.wikimedia.org/wiki/File:French_nuclear-powered_aircraft_carrier_Charles_de_Gaulle.JPEG"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-varuna.webp",
+    "alt": "The French aircraft carrier Charles de Gaulle at Goa for Varuna 2015",
+    "w": 720,
+    "h": 480,
+    "by": "Indian Navy",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:French_aircraft_carrier_Charles_de_Gaulle_in_Goa_during_VARUNA_2015_(1).jpg"
+   }
+  },
+  {
+   "id": "yearly-007",
+   "topic": "y-exercises",
+   "q": "Nomadic Elephant is a joint army exercise of India and which country?",
+   "a": "Mongolia",
+   "more": "It is held every year, in the two countries by turns. The 17th edition was at Ulaanbaatar in 2025. The 18th was at Pithoragarh, Uttarakhand, from 21 September to 3 October 2026.",
+   "facts": [
+    "Ulaanbaatar is the capital of Mongolia.",
+    "Khaan Quest is a multinational peacekeeping exercise hosted by Mongolia."
+   ],
+   "sources": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2132473"
+    },
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/18th-india-mongolia-joint-military-exercise-nomadic-elephant-begins-in-pithoragarh/"
+    },
+    {
+     "n": "Wikimedia Commons, Khaan Quest",
+     "u": "https://commons.wikimedia.org/wiki/File:USMC-070801-M-1848T-151.jpg"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-mongolia-flag.webp",
+    "alt": "The flag of Mongolia",
+    "w": 720,
+    "h": 480,
+    "by": "Wikimedia Commons authors",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg"
+   }
+  },
+  {
+   "id": "yearly-008",
+   "topic": "y-exercises",
+   "q": "Naseem Al Bahr is a naval exercise of India and which country?",
+   "a": "Oman",
+   "more": "It began in 1993 and is held once in two years. The 15th edition was at Muscat, Oman, from 8 to 11 November 2026. INS Surat took part for India.",
+   "facts": [
+    "Naseem Al Bahr means Sea Breeze.",
+    "Muscat is the capital of Oman."
+   ],
+   "sources": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2066452"
+    },
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/indian-navy-royal-navy-of-oman-conclude-15th-edition-of-bilateral-maritime-exercise-naseem-al-bahr-sea-breeze/"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-oman-navy.webp",
+    "alt": "A Royal Navy of Oman ship at the port of Goa",
+    "w": 720,
+    "h": 480,
+    "by": "Indian Navy",
+    "lic": "GODL-India",
+    "u": "https://commons.wikimedia.org/wiki/File:Royal_Oman_Navy_ship_at_the_port_of_Goa_in_2016_(2).jpg"
+   }
+  },
+  {
+   "id": "yearly-009",
+   "topic": "y-festivals",
+   "q": "Which harvest festival of western Odisha welcomes the new rice?",
+   "a": "Nuakhai",
+   "more": "It comes in August or September, on the day after Ganesh Chaturthi. In Sambalpur the new rice is first offered to Goddess Samaleswari.",
+   "facts": [
+    "Nua means new and khai means food.",
+    "The day is Bhadraba Sukla Panchami.",
+    "A similar festival in coastal Odisha is called Nabanna."
+   ],
+   "sources": [
+    {
+     "n": "Odisha Review, Government of Odisha",
+     "u": "https://magazines.odisha.gov.in/Orissareview/2012/sep/engpdf/24-26.pdf"
+    },
+    {
+     "n": "Odisha Bytes",
+     "u": "https://odishabytes.com/nuakhai-navanna-offered-in-maa-samaleswari-temple-in-odishas-sambalpur-city/"
+    },
+    {
+     "n": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/Nuakhai"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-samaleswari.webp",
+    "alt": "Samaleswari Temple in Sambalpur lit up in the evening",
+    "w": 720,
+    "h": 480,
+    "by": "Aditya Mahar",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Samaleswari_Temple,_Sambalpur.jpg"
+   }
+  },
+  {
+   "id": "yearly-010",
+   "topic": "y-festivals",
+   "q": "Which Odisha festival in mid-June gives rest to Mother Earth?",
+   "a": "Raja Parba",
+   "more": "The main festival has three days: Pahili Raja, Raja Sankranti and Basi Raja. Farm work stops because the earth is believed to be resting. Swings and poda pitha are part of the fun.",
+   "facts": [
+    "Raja Sankranti is also called Mithuna Sankranti.",
+    "The fourth day is Vasumati Snana, the bath of Mother Earth."
+   ],
+   "sources": [
+    {
+     "n": "Utsav, Ministry of Tourism",
+     "u": "https://utsav.gov.in/view-event/raja-mahotsav"
+    },
+    {
+     "n": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/Raja_(festival)"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-raja-swing.webp",
+    "alt": "Two girls on a flower-covered swing during Raja",
+    "w": 400,
+    "h": 500,
+    "by": "Saroj Bal",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Raja_Doli_khela_Odia_festival.jpg"
+   }
+  },
+  {
+   "id": "yearly-011",
+   "topic": "y-festivals",
+   "q": "On which dates is the Konark Festival held every year?",
+   "a": "1 to 5 December",
+   "more": "It is a festival of Indian classical dance with the Sun Temple behind the stage. The International Sand Art Festival is held on the same dates at Chandrabhaga beach.",
+   "facts": [
+    "King Narasimhadeva I built the Sun Temple in the 13th century.",
+    "He belonged to the Eastern Ganga dynasty.",
+    "The Sun Temple became a UNESCO World Heritage Site in 1984."
+   ],
+   "sources": [
+    {
+     "n": "Odisha Tourism",
+     "u": "https://odishatourism.gov.in/content/tourism/en/discover/about-odisha/events-of-odisha/Konark-Dance-Festival.html"
+    },
+    {
+     "n": "Incredible India",
+     "u": "https://www.incredibleindia.gov.in/en/festivals-and-events/odisha/konark-festival-2026"
+    },
+    {
+     "n": "UNESCO",
+     "u": "https://whc.unesco.org/en/list/246"
+    },
+    {
+     "n": "World History Encyclopedia",
+     "u": "https://www.worldhistory.org/Konark_Sun_Temple"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-konark-odissi.webp",
+    "alt": "An Odissi dancer in front of a stone wheel of the Konark Sun Temple",
+    "w": 400,
+    "h": 500,
+    "by": "Ratanmaitra",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Madhumita_Raut.jpg"
+   }
+  },
+  {
+   "id": "yearly-012",
+   "topic": "y-festivals",
+   "q": "Which state holds the Hornbill Festival from 1 to 10 December?",
+   "a": "Nagaland",
+   "more": "It is held at Kisama Heritage Village near Kohima and is called the Festival of Festivals. The first one was in December 2000.",
+   "facts": [
+    "Nagaland became the 16th state of India on 1 December 1963.",
+    "Kohima is the capital of Nagaland."
+   ],
+   "sources": [
+    {
+     "n": "Nagaland Tourism",
+     "u": "https://tourism.nagaland.gov.in/hornbill-festival/"
+    },
+    {
+     "n": "The Tribune",
+     "u": "https://www.tribuneindia.com/news/india/hornbill-fest-a-celebration-of-naga-culture-tribal-heritage/amp"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-hornbill.webp",
+    "alt": "A Naga man in warrior dress at the Hornbill Festival",
+    "w": 400,
+    "h": 500,
+    "by": "Pralaylahiry",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Naga_warrior.jpg"
+   }
+  },
+  {
+   "id": "yearly-013",
+   "topic": "y-festivals",
+   "q": "Which state holds the Sangai Festival from 21 to 30 November?",
+   "a": "Manipur",
+   "more": "It is named after the Sangai, the brow-antlered deer, which is the state animal of Manipur. It was earlier called the Manipur Tourism Festival and got this name in 2010.",
+   "facts": [
+    "The Sangai lives in Keibul Lamjao National Park.",
+    "Keibul Lamjao is the only floating national park. It is on Loktak Lake."
+   ],
+   "sources": [
+    {
+     "n": "Incredible India",
+     "u": "https://www.incredibleindia.gov.in/en/festivals-and-events/manipur/sangai-festival"
+    },
+    {
+     "n": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/Sangai_Festival"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-sangai.webp",
+    "alt": "A Sangai deer at Keibul Lamjao National Park",
+    "w": 400,
+    "h": 500,
+    "by": "G Devadarshan Sharma",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Sangai_at_the_Keibullamjao_National_Park,_Manipur.jpg"
+   }
+  },
+  {
+   "id": "yearly-014",
+   "topic": "y-festivals",
+   "q": "In which state is the Surajkund Crafts Mela held every February?",
+   "a": "Haryana",
+   "more": "It is held at Surajkund in Faridabad district and brings craftspeople from all over India and from other countries. The first mela was in 1987.",
+   "facts": [
+    "Each year one state is the theme state.",
+    "The theme state idea began in 1989 with Rajasthan."
+   ],
+   "sources": [
+    {
+     "n": "Haryana Tourism",
+     "u": "https://haryanatourism.gov.in/fair-and-festivals/surajkund-international-craft-mela/"
+    },
+    {
+     "n": "Haryana Tourism, theme states",
+     "u": "https://haryanatourism.gov.in/fair-and-festivals/surajkund-international-craft-mela/commemorative-structures/"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-surajkund.webp",
+    "alt": "Painted clay pots and figures on sale at the Surajkund Mela",
+    "w": 600,
+    "h": 400,
+    "by": "DeeptyGupta",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Indian_Craft_work.JPG"
+   }
+  },
+  {
+   "id": "yearly-015",
+   "topic": "y-festivals",
+   "q": "Chapchar Kut is the spring festival of which state?",
+   "a": "Mizoram",
+   "more": "It is held in early March, after the forest is cleared for jhum farming. People dance the Cheraw, or bamboo dance.",
+   "facts": [
+    "Jhum is shifting cultivation."
+   ],
+   "sources": [
+    {
+     "n": "All India Radio News",
+     "u": "https://newsonair.gov.in/chapchar-kut-mizorams-spring-festival-celebrates-mizo-culture-featuring-traditional-dances-music-art-cuisine"
+    },
+    {
+     "n": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/Chapchar_Kut"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-cheraw.webp",
+    "alt": "Mizo dancers doing the Cheraw bamboo dance",
+    "w": 720,
+    "h": 480,
+    "by": "Ramesh Lalwani",
+    "lic": "CC BY 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Cheraw_Mizoram.jpg"
+   }
+  },
+  {
+   "id": "yearly-016",
+   "topic": "y-festivals",
+   "q": "The Hemis Festival, known for masked dance, is held in which place?",
+   "a": "Ladakh",
+   "more": "It is held in June or July at Hemis Monastery. It marks the birth of Guru Padmasambhava. The masked dance is called Cham.",
+   "facts": [
+    "Hemis Monastery belongs to the Drukpa line of Tibetan Buddhism."
+   ],
+   "sources": [
+    {
+     "n": "Incredible India",
+     "u": "https://www.incredibleindia.gov.in/en/festivals-and-events/ladakh/hemis-festival"
+    },
+    {
+     "n": "Outlook Traveller",
+     "u": "https://www.outlooktraveller.com/explore/culture/all-about-the-hemis-festival-of-ladakh"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-hemis.webp",
+    "alt": "A masked dance at the Hemis festival",
+    "w": 720,
+    "h": 480,
+    "by": "MaryOfPrag",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Hemis_Monastery_Festival_1.jpg"
+   }
+  },
+  {
+   "id": "yearly-017",
+   "topic": "y-organisations",
+   "q": "Where is the headquarters of INTERPOL?",
+   "a": "Lyon, France",
+   "more": "INTERPOL helps the police of its 196 member countries work together. It was founded in Vienna in 1923, and its head office has been in Lyon since 1989.",
+   "facts": [
+    "India joined INTERPOL in 1949.",
+    "The CBI is the National Central Bureau of INTERPOL in India."
+   ],
+   "sources": [
+    {
+     "n": "INTERPOL",
+     "u": "https://www.interpol.int/Who-we-are/Our-history/Key-dates"
+    },
+    {
+     "n": "INTERPOL, India",
+     "u": "https://www.interpol.int/en/Who-we-are/Member-countries/Asia-South-Pacific/INDIA"
+    },
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2090659"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-interpol.webp",
+    "alt": "The INTERPOL building in Lyon",
+    "w": 720,
+    "h": 480,
+    "by": "Massimiliano Mariani",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:ICPO-Interpol_Lione.JPG"
+   }
+  },
+  {
+   "id": "yearly-018",
+   "topic": "y-organisations",
+   "q": "Where is the Secretariat of BIMSTEC?",
+   "a": "Dhaka, Bangladesh",
+   "more": "It has seven members: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka and Thailand. The Secretariat opened on 13 September 2014.",
+   "facts": [
+    "BIMSTEC began with the Bangkok Declaration on 6 June 1997.",
+    "Pakistan is not a member.",
+    "Indra Mani Pandey of India became Secretary General in January 2024."
+   ],
+   "sources": [
+    {
+     "n": "Ministry of External Affairs",
+     "u": "https://www.mea.gov.in/Portal/ForeignRelation/India-BIMSTE-2025.pdf"
+    },
+    {
+     "n": "BIMSTEC",
+     "u": "https://bimstec.org/history"
+    },
+    {
+     "n": "Ministry of Foreign Affairs, Nepal",
+     "u": "https://www.mofa.gov.np/pages/nepal-and-bimstech-6/"
+    },
+    {
+     "n": "DD News",
+     "u": "https://ddnews.gov.in/en/ambassador-indra-mani-pandey-assumes-charge-of-bimstec-secretary-general-2/"
+    },
+    {
+     "n": "ThePrint",
+     "u": "https://theprint.in/world/ambassador-indra-mani-pandey-assumes-charge-of-4th-secy-gen-of-bimstec/1911043"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-bimstec.webp",
+    "alt": "The BIMSTEC flag",
+    "w": 720,
+    "h": 480,
+    "by": "Pur 0 0",
+    "lic": "CC0",
+    "u": "https://commons.wikimedia.org/wiki/File:BIMSTEC_flag.png"
+   }
+  },
+  {
+   "id": "yearly-019",
+   "topic": "y-organisations",
+   "q": "Where is the headquarters of the International Solar Alliance?",
+   "a": "Gurugram, Haryana",
+   "more": "India and France launched it on 30 November 2015 at the COP21 climate meeting in Paris. More than 120 countries have joined it.",
+   "facts": [
+    "COP21 was held in Paris in 2015."
+   ],
+   "sources": [
+    {
+     "n": "International Solar Alliance",
+     "u": "https://isa.int/who-we-are"
+    },
+    {
+     "n": "UNFCCC",
+     "u": "https://unfccc.int/news/international-solar-energy-alliance-launched-at-cop21"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-solar-alliance.webp",
+    "alt": "PM Modi and the French President laying the foundation stone of the Solar Alliance office in 2016",
+    "w": 720,
+    "h": 480,
+    "by": "Narendra Modi",
+    "lic": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:PM_%26_French_President_inaugurate_International_Solar_Alliance_Secretariat_in_Gurgaon_(24810038415).jpg"
+   }
+  },
+  {
+   "id": "yearly-020",
+   "topic": "y-organisations",
+   "q": "Where is the Secretariat of SAARC?",
+   "a": "Kathmandu, Nepal",
+   "more": "SAARC was founded in Dhaka on 8 December 1985. The Secretariat was set up in January 1987.",
+   "facts": [
+    "It has 8 members.",
+    "Afghanistan joined last, in 2007.",
+    "The SAARC Charter Day is 8 December."
+   ],
+   "sources": [
+    {
+     "n": "Ministry of External Affairs",
+     "u": "https://www.mea.gov.in/Portal/ForeignRelation/India-SAARC-June-2026.pdf"
+    },
+    {
+     "n": "Ministry of Foreign Affairs, Bhutan",
+     "u": "https://www.mfa.gov.bt/saarc-charter-day/"
+    },
+    {
+     "n": "NYU Law GlobaLex",
+     "u": "https://www.nyulawglobal.org/globalex/saarc1.html"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-saarc.webp",
+    "alt": "The SAARC Secretariat building in Kathmandu",
+    "w": 720,
+    "h": 480,
+    "by": "सृजना",
+    "lic": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:SAARC_Secretariat_at_Kathmandu.JPG"
+   }
+  },
+  {
+   "id": "yearly-021",
+   "topic": "y-organisations",
+   "q": "Where is the headquarters of the Asian Development Bank?",
+   "a": "Manila, Philippines",
+   "more": "ADB was founded in 1966 and has 69 members. Its office is in Mandaluyong, a city in Metro Manila.",
+   "facts": [
+    "Masato Kanda is the 11th President, from 24 February 2025.",
+    "50 of the 69 members are from Asia and the Pacific."
+   ],
+   "sources": [
+    {
+     "n": "ADB",
+     "u": "https://www.adb.org/news/new-adb-president-masato-kanda-assumes-office"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-adb.webp",
+    "alt": "The gate of the Asian Development Bank office in Manila",
+    "w": 720,
+    "h": 480,
+    "by": "Eugene Alvin Villar (seav)",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Asian_Development_Bank_headquarters.jpg"
+   }
+  },
+  {
+   "id": "yearly-022",
+   "topic": "y-organisations",
+   "q": "Where is the headquarters of OPEC?",
+   "a": "Vienna, Austria",
+   "more": "OPEC is a group of oil-exporting countries. It was founded in Baghdad in 1960, and its office moved to Vienna in 1965.",
+   "facts": [
+    "The five founders are Iran, Iraq, Kuwait, Saudi Arabia and Venezuela.",
+    "Austria itself is not a member of OPEC."
+   ],
+   "sources": [
+    {
+     "n": "Embassy of India, Vienna",
+     "u": "https://eoivienna.gov.in/pages/MTEx"
+    },
+    {
+     "n": "Wikipedia",
+     "u": "https://en.wikipedia.org/wiki/OPEC"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-opec.webp",
+    "alt": "The OPEC building in Vienna",
+    "w": 720,
+    "h": 480,
+    "by": "C.Stadler/Bwag",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Wien_-_OPEC-Zentrale_(a).JPG"
+   }
+  },
+  {
+   "id": "yearly-023",
+   "topic": "y-minerals",
+   "q": "Which state produces the most bauxite in India?",
+   "a": "Odisha",
+   "more": "NALCO's Panchpatmali mine in Koraput district is a very large bauxite mine. It alone gives about a third of the country's output.",
+   "facts": [
+    "Bauxite is the ore of aluminium.",
+    "NALCO stands for National Aluminium Company."
+   ],
+   "sources": [
+    {
+     "n": "Indian Bureau of Mines",
+     "u": "https://ibm.gov.in/writereaddata/files/170987945265eab09cd2f82Bauxite_2022.pdf"
+    },
+    {
+     "n": "AlCircle",
+     "u": "https://www.alcircle.com/news/odisha-holds-76-of-bauxite-output-in-india-produces-minerals-worth-inr-27-997cr-79145"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-nalco.webp",
+    "alt": "The NALCO alumina refinery",
+    "w": 720,
+    "h": 480,
+    "by": "DRajkhowa",
+    "lic": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:NALCO_Alumina_Refinery.jpg"
+   }
+  },
+  {
+   "id": "yearly-024",
+   "topic": "y-minerals",
+   "q": "Which state has almost all the chromite of India?",
+   "a": "Odisha",
+   "more": "Odisha has more than 96% of the country's chromite resources. In 2021-22 it was the only state that produced chromite. The Sukinda area in Jajpur district is the main place.",
+   "facts": [
+    "Chromite is the ore of chromium."
+   ],
+   "sources": [
+    {
+     "n": "Indian Bureau of Mines, Chromite",
+     "u": "https://ibm.gov.in/writereaddata/files/1699528229654cbe2561f11Chromite_2022.pdf"
+    },
+    {
+     "n": "Odisha Review",
+     "u": "https://magazines.odisha.gov.in/orissareview/july2006/engpdf/57-60.pdf"
+    },
+    {
+     "n": "Indian Bureau of Mines, Odisha",
+     "u": "https://ibm.gov.in/writereaddata/files/173253530167446405cd4d320_Odisha_IMYB_2022.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "img": {
+    "f": "img/y-chromite.webp",
+    "alt": "A piece of chromite, a dark shiny ore",
+    "w": 720,
+    "h": 480,
+    "by": "Weinrich Minerals, Inc.",
+    "lic": "Public domain",
+    "u": "https://commons.wikimedia.org/wiki/File:Chromite.jpg"
+   }
+  }
+ ]
+}
