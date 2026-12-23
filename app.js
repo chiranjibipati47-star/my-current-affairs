@@ -11,7 +11,9 @@ const nice = (d, o) => S.parse(d).toLocaleDateString("en-IN", o || { day: "numer
 const monthName = m => nice(m + "-01", { month: "long", year: "numeric" });
 const n = (x, w) => x + " " + w + (x === 1 ? "" : "s");
 const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I = { back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'),
+const I = { cards: svg('<rect x="8" y="4" width="11" height="14" rx="2"/><path d="M5 8v10a2 2 0 002 2h8"/>'), flag: svg('<path d="M6 21V4h11l-2 4 2 4H6"/>'),
+  star: svg('<path d="M12 4l2.4 5 5.6.7-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/>'), talk: svg('<path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5"/>'),
+  back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'), mark: svg('<path d="M7 4h10v16l-5-4-5 4z"/>'), undo: svg('<path d="M9 7L4 12l5 5M4 12h10a5 5 0 010 8h-2"/>'),
   home: svg('<path d="M4 11l8-7 8 7v9H4z"/>'), search: svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
   gear: svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>') };
@@ -65,7 +67,10 @@ function stat(cs) {
 const link = f => "#/study?" + new URLSearchParams(Object.entries(f).filter(x => x[1]));
 
 /* ---------- small parts ---------- */
-const bar = s => `<div class="bar" role="img" aria-label="${s.strong} strong, ${s.seen - s.strong} learning, ${s.fresh} new"><i style="width:${100 * s.strong / (s.all || 1)}%"></i><i style="width:${100 * (s.seen - s.strong) / (s.all || 1)}%"></i></div>`;
+const bar = s => {
+  const a = s.all || 1, up = x => x ? Math.max(1, Math.round(40 * x / a)) : 0, st = up(s.strong), sn = Math.max(st, up(s.seen));
+  return `<div class="bar" role="img" aria-label="${s.strong} strong, ${s.seen - s.strong} learning, ${s.fresh} new">${Array.from({ length: 40 }, (_, i) => `<i${i < st ? ' class="s"' : i < sn ? ' class="l"' : ""}></i>`).join("")}</div>`;
+};
 const pill = k => k ? `<span class="pill num">${k} due</span>` : "";
 const top = (href, right = "") => `<div class="top"><a class="ic" href="${href}" aria-label="Back">${I.back}</a><span style="flex:1"></span>${right}</div>`;
 const more = c => `<p>${esc(c.more)}</p><div class="src"><ul>${c.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.n)}</a>${s.d ? `, ${nice(s.d)}` : ""}</li>`).join("")}</ul>Event date: ${nice(c.date)}<br>Checked: ${nice(c.checked)}</div>`;
@@ -76,12 +81,20 @@ const studyBtn = (f, cs, label = "Study") => { const s = stat(cs); return `<a cl
 /* ---------- pages ---------- */
 const V = {};
 V.home = () => {
-  const s = stat(CARDS), d = S.diff(today(), exam()), nw = Math.min(s.fresh, P.settings.fresh);
-  const head = s.due ? `${n(s.due, "card")} to review today` : s.fresh ? "No reviews due. Learn new cards." : "All done for today";
-  return `<h1>Flashyy</h1><p class="sub num">${d > 0 ? `${n(d, "day")} to the OSSC CGL mains` : "The exam date has passed. Change it in Settings."}</p>
-  <section class="hero"><p class="big num">${head}</p><p class="small num">${s.fresh ? `${nw} new in the next session, ${n(s.all, "card")} in total` : `${n(s.all, "card")} in total`}</p><a class="btn" href="${link({})}">Study everything mixed</a></section>
+  const s = stat(CARDS), d = S.diff(today(), exam()), nw = Math.min(s.fresh, P.settings.fresh), two = x => String(x).padStart(2, "0");
+  const a = Math.max(1, Math.ceil(s.fresh / Math.max(1, d - 1)));
+  const tip = d <= 0 ? "The exam date has passed. Change it in Settings." : s.fresh ? `${n(a, "new card")} a day will cover these before the exam` : s.due ? `${n(s.due, "review")} left for today` : "All done for today. Well done!";
+  const cell = (i, l, t, w = "") => `<div class="${w}"><span class="dot">${i}</span><span><span class="lab">${l}</span><strong class="num">${t}</strong></span></div>`;
+  return `<header class="band"><span class="badge" aria-hidden="true">${I.cards}</span><h1>FLASHYY</h1><span class="date"><b class="num">${two(new Date().getDate())}</b>${nice(today(), { month: "short" }).toUpperCase()}</span></header>
+  <div class="cols"><div><section class="hero"><p class="lab">TODAY'S CARDS</p><div class="count"><div><b>${two(s.due)}</b><span class="lab">REVIEW</span></div><i></i><div><b>${two(nw)}</b><span class="lab">NEW</span></div></div>
+  ${bar(s)}<div class="ends num"><div><span class="lab">STUDIED</span><strong>${n(s.seen, "card")}</strong></div><div><span class="lab">LEFT</span><strong>${n(s.fresh, "card")}</strong></div></div>
+  <div class="cells">${cell(I.flag, "EXAM", d > 0 ? n(d, "day") : "Over")}${cell(I.star, "STRONG", `${s.strong} of ${s.all}`)}${cell(I.talk, "TODAY", tip, "w")}</div>
+  <a class="btn" href="${link({})}">Study everything mixed</a></section>
+  ${s.seen ? "" : '<a class="help" href="#/settings/help">New here? See how it works</a>'}
+  ${MONTHS.length ? `<a class="panel" href="#/m/${MONTHS[0]}/quick"><span class="g"><span class="lab">QUICK READ</span><strong>${monthName(MONTHS[0])} on one page</strong></span><span class="pg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>` : ""}
+  </div><div>
   <h2>Months</h2><div class="months">${MONTHS.map(m => { const x = stat(pick({ m })); return `<a class="month" href="#/m/${m}"><div class="hd">${monthName(m)}${pill(x.due)}</div>${bar(x)}<div class="small num">${x.seen} of ${x.all} studied, ${x.strong} strong</div></a>`; }).join("")}</div>
-  <h2>Topics, all months</h2><div class="list">${Object.keys(TOPICS).map(t => { const c = pick({ t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="${link({ t })}"><span class="g">${TOPICS[t]}</span>${pill(x.due)}<span class="small num">${x.all}</span>${I.next}</a>`; }).join("")}</div>`;
+  <h2>Topics, all months</h2><div class="list">${Object.keys(TOPICS).map(t => { const c = pick({ t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="${link({ t })}"><span class="g">${TOPICS[t]}</span>${pill(x.due)}<span class="small num">${x.all}</span>${I.next}</a>`; }).join("")}</div></div></div>`;
 };
 V.m = (m, t) => {
   if (!MONTHS.includes(m)) return V.home();
@@ -115,6 +128,7 @@ V.settings = () => {
   <h2>My progress</h2><p class="small">Progress is saved only on this device. ${P.backup ? `Last backup: ${nice(P.backup)}.` : "No backup yet."}</p>
   <div class="row2"><button class="btn" data-act="backup">Backup</button><button class="btn alt" data-act="restore">Restore</button></div><input type="file" id="file" hidden>
   <p class="small gap">Restore joins the backup with this device. For each card, the newer study is kept. Use it to move progress between your phone and iPad.</p>
+  <h2 id="help">How it works</h2><ol class="list steps"><li>Read the question and say the answer in your mind.</li><li>Tap the card to see the answer. Tap More for details and sources.</li><li>Tap Again if you forgot, Hard if it was difficult, Good if you knew it, Easy if it was very simple.</li><li>The app brings the card back at the right time. Come back each day and finish the Review cards first.</li></ol>
   <h2>About the cards</h2><p class="small num">${n(CARDS.length, "card")} in ${n(MONTHS.length, "month")}. Sources and dates are under More on every card.</p>`;
 };
 
@@ -143,7 +157,8 @@ V.study = () => {
   return `<div class="top"><a class="ic" href="${back}" aria-label="Close">${I.close}</a><div class="prog" role="img" aria-label="${T.done} of ${T.total} finished"><i style="width:${100 * T.done / T.total}%"></i></div><span class="small num" style="min-width:52px;text-align:right">${T.done}/${T.total}</span>${undo}${markBtn(c)}</div>
   <section class="face" data-act="flip"><span class="tag">${TOPICS[c.topic]}, ${monthName(c.month)}</span><div class="mid"><p class="q">${esc(c.q)}</p>
   <div aria-live="polite">${T.open ? `<p class="a">${esc(c.a)}</p><div class="more" data-act="none">${T.more ? more(c) : '<button class="chip" data-act="more">More</button>'}</div>` : ""}</div></div></section>
-  ${T.open ? `<div class="rates">${["Again", "Hard", "Good", "Easy"].map((w, i) => `<button class="r${i + 1}" data-act="rate" data-r="${i + 1}">${w}<small class="num">${when(i + 1)}</small></button>`).join("")}</div>` : '<button class="btn" data-act="flip" style="min-height:62px">Show answer</button>'}`;
+  ${T.open ? `<div class="rates">${["Again", "Hard", "Good", "Easy"].map((w, i) => `<button class="r${i + 1}" data-act="rate" data-r="${i + 1}">${w}<small class="num">${when(i + 1)}</small></button>`).join("")}</div>` : '<button class="btn" data-act="flip" style="min-height:62px">Show answer</button>'}
+  <p class="keys">${T.open ? "Keys 1 to 4 also work" : "The space bar also works"}</p>`;
 };
 let lastRate = 0;
 function rate(k) {
@@ -172,17 +187,18 @@ function route() {
 function draw(keep) {
   const r = route(), y = scrollY;
   if (r.page === "study" && !keep) start(r.f);
-  document.body.classList.toggle("study", r.page === "study");
+  document.body.className = r.page;
   $("#view").innerHTML = V[r.page](...r.args);
   const cur = r.page === "m" ? "home" : r.page;
   $("#tabs").innerHTML = [["home", "", "Home", I.home], ["search", "search", "Search", I.search], ["saved", "saved", "Saved", I.mark], ["settings", "settings", "Settings", I.gear]]
     .map(([k, h, l, i]) => `<a href="#/${h}" ${k === cur ? 'aria-current="page"' : ""}>${i}${l}</a>`).join("");
   scrollTo(0, keep && r.page !== "study" ? y : 0);
+  if (!keep && r.args[0] === "help") $("#help").scrollIntoView();
 }
 function look() {
   const t = P.settings.theme, dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  $("meta[name=theme-color]").content = dark ? "#0E1619" : "#EEF2F4";
+  $("meta[name=theme-color]").content = dark ? "#232520" : "#DEDACF";
 }
 let tt;
 function toast(msg, label, fn) {
