@@ -1,6 +1,6 @@
 // Offline support. VERSION and FILES are written by tools/build.py.
-const VERSION = "b01627cedf";
-const FILES = ["./", "index.html", "style.css", "app.js", "srs.js", "manifest.webmanifest", "fonts/figtree-latin-ext-wght-normal.woff2", "fonts/figtree-latin-wght-normal.woff2", "fonts/lora-latin-ext-wght-normal.woff2", "fonts/lora-latin-wght-normal.woff2", "icons/apple-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "data/2026-11.json", "data/index.json"];
+const VERSION = "4cae9aa532";
+const FILES = ["./", "index.html", "style.css", "app.js", "srs.js", "manifest.webmanifest", "fonts/urbanist-latin-ext-wght-normal.woff2", "fonts/urbanist-latin-wght-normal.woff2", "icons/apple-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "data/2026-11.json", "data/index.json"];
 const PREFIX = "my-current-affairs-";   // only ever touch this app's own caches
 const CACHE = PREFIX + VERSION;
 

@@ -11,9 +11,7 @@ const nice = (d, o) => S.parse(d).toLocaleDateString("en-IN", o || { day: "numer
 const monthName = m => nice(m + "-01", { month: "long", year: "numeric" });
 const n = (x, w) => x + " " + w + (x === 1 ? "" : "s");
 const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I = { cards: svg('<rect x="8" y="4" width="11" height="14" rx="2"/><path d="M5 8v10a2 2 0 002 2h8"/>'), flag: svg('<path d="M6 21V4h11l-2 4 2 4H6"/>'),
-  star: svg('<path d="M12 4l2.4 5 5.6.7-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/>'), talk: svg('<path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5"/>'),
-  back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'),
+const I = { go: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'), out: svg('<path d="M7 17L17 7M8.500 7H17v8.500"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'), mark: svg('<path d="M7 4h10v16l-5-4-5 4z"/>'), undo: svg('<path d="M9 7L4 12l5 5M4 12h10a5 5 0 010 8h-2"/>'),
   home: svg('<path d="M4 11l8-7 8 7v9H4z"/>'), search: svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
   gear: svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>') };
@@ -67,43 +65,56 @@ function stat(cs) {
 const link = f => "#/study?" + new URLSearchParams(Object.entries(f).filter(x => x[1]));
 
 /* ---------- small parts ---------- */
-const bar = s => {
-  const a = s.all || 1, up = x => x ? Math.max(1, Math.round(40 * x / a)) : 0, st = up(s.strong), sn = Math.max(st, up(s.seen));
-  return `<div class="bar" role="img" aria-label="${s.strong} strong, ${s.seen - s.strong} learning, ${s.fresh} new">${Array.from({ length: 40 }, (_, i) => `<i${i < st ? ' class="s"' : i < sn ? ' class="l"' : ""}></i>`).join("")}</div>`;
-};
+const bar = s => `<div class="bar" role="img" aria-label="${s.strong} strong, ${s.seen - s.strong} learning, ${s.fresh} new">${s.strong ? `<i class="s" style="width:${100 * s.strong / s.all}%"></i>` : ""}${s.seen > s.strong ? `<i class="l" style="width:${100 * (s.seen - s.strong) / s.all}%"></i>` : ""}</div>`;
 const pill = k => k ? `<span class="pill num">${k} due</span>` : "";
-const top = (href, right = "") => `<div class="top"><a class="ic" href="${href}" aria-label="Back">${I.back}</a><span style="flex:1"></span>${right}</div>`;
+const top = (href, title = "") => `<div class="top"><a class="ic lite" href="${href}" aria-label="Back">${I.back}</a><span class="logo">${title}</span></div>`;
 const more = c => `<p>${esc(c.more)}</p><div class="src"><ul>${c.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.n)}</a>${s.d ? `, ${nice(s.d)}` : ""}</li>`).join("")}</ul>Event date: ${nice(c.date)}<br>Checked: ${nice(c.checked)}</div>`;
-const markBtn = c => { const on = !!rec(c.id)?.b; return `<button class="ic ${on ? "on" : ""}" data-act="mark" data-id="${c.id}" aria-pressed="${on}" aria-label="Bookmark">${I.mark}</button>`; };
-const cardList = cs => `<div class="list">${cs.map(c => `<details><summary><span>${esc(c.q)}</span>${I.down}</summary><div class="body"><div style="display:flex;align-items:center;justify-content:space-between"><span class="ans">${esc(c.a)}</span>${markBtn(c)}</div>${more(c)}</div></details>`).join("")}</div>`;
+const markBtn = c => { const on = !!rec(c.id)?.b; return `<button class="ic lite ${on ? "on" : ""}" data-act="mark" data-id="${c.id}" aria-pressed="${on}" aria-label="Bookmark">${I.mark}</button>`; };
+const cardList = cs => `<div class="list">${cs.map(c => `<details><summary><span>${esc(c.q)}</span>${I.down}</summary><div class="body"><div class="r"><span class="ans">${esc(c.a)}</span>${markBtn(c)}</div>${more(c)}</div></details>`).join("")}</div>`;
 const studyBtn = (f, cs, label = "Study") => { const s = stat(cs); return `<a class="btn" href="${link(f)}">${label}${s.due ? `, ${s.due} due` : ""}</a>`; };
 
 /* ---------- pages ---------- */
 const V = {};
+let topic = "odisha";
+// The overview is shared by Home (all months) and by each month page.
+function overview(m) {
+  const cs = pick({ m }), s = stat(cs), weak = cs.filter(c => S.isWeak(rec(c.id))).length, nw = Math.min(s.fresh, P.settings.fresh);
+  const col = [["New", s.fresh], ["Learning", s.seen - s.strong - weak], ["Weak", weak], ["Strong", s.strong]], big = Math.max(1, ...col.map(c => c[1]));
+  const ready = s.due && nw ? `${n(s.due, "review")} and ${nw} new` : s.due ? n(s.due, "review") : nw ? n(nw, "new card") : "Nothing due now";
+  return `<section class="over"><p class="t num">${n(s.all, "card")}</p><p class="num">${s.seen} studied, ${s.fresh} left</p>
+  <div class="cols4 num">${col.map(([l, k], i) => `<div><b>${k}</b><span>${l}</span><i class="c${i + 1}" style="height:${k ? 24 + 82 * k / big : 8}px"></i></div>`).join("")}</div></section>
+  <a class="cta num" href="${link({ m })}"><span>${m ? "Study this month" : "Study everything mixed"}<small>${ready}</small></span><span class="ic" style="flex:none">${I.go}</span></a>`;
+}
+function wheel(m) {
+  const ts = Object.keys(TOPICS).map(t => ({ t, s: stat(pick({ m, t })) })).filter(x => x.s.all);
+  if (!ts.length) return "";
+  if (!ts.some(x => x.t === topic)) topic = ts[0].t;
+  const now = ts.find(x => x.t === topic), step = 2 * Math.PI / ts.length, R = 152, r0 = 40;
+  const at = (q, a) => `${(165 + q * Math.sin(a)).toFixed(1)} ${(165 - q * Math.cos(a)).toFixed(1)}`;
+  const petal = (out, a, b) => { const g0 = 5.500 / r0, g1 = 5.500 / out; return `M${at(r0, a + g0)}L${at(out, a + g1)}A${out} ${out} 0 0 1 ${at(out, b - g1)}L${at(r0, b - g0)}Z`; };
+  return `<section class="wheel"><p class="hd">Topics<small>Tap a petal</small></p><svg viewBox="0 0 330 330" role="group" aria-label="Topics">${ts.map(({ t, s }, i) => {
+    const a = i * step, b = a + step, f = s.seen / s.all, full = f === 1, out = full ? R : r0 + (118 - r0) * f;
+    return `<g class="${t === topic ? "sel" : ""} ${full ? "full" : ""}" role="button" tabindex="0" data-act="topic" data-t="${t}" aria-pressed="${t === topic}" aria-label="${TOPICS[t]}, ${s.seen} of ${s.all} studied"><path class="bk" d="${petal(R, a, b)}"/>${f ? `<path class="fl" d="${petal(Math.max(out, r0 + 12), a, b)}"/>` : ""}<text transform="translate(${at(136, a + step / 2)})">${s.all}</text></g>`; }).join("")}</svg>
+  <a class="pick num" href="${m ? `#/m/${m}/${topic}` : link({ t: topic })}"><span>${TOPICS[topic]}<small>${now.s.seen} of ${now.s.all} studied${now.s.due ? `, ${now.s.due} due` : ""}</small></span><span class="ic" style="flex:none">${I.go}</span></a></section>`;
+}
+const chips = m => `<nav class="chips" aria-label="Months"><a href="#/" ${m ? "" : 'aria-current="page"'}>All months</a>${MONTHS.map(x => `<a href="#/m/${x}" ${x === m ? 'aria-current="page"' : ""}>${monthName(x)}</a>`).join("")}</nav>`;
+const topicList = m => `<h2>All topics</h2><div class="list">${Object.keys(TOPICS).map(t => { const c = pick({ m, t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="${m ? `#/m/${m}/${t}` : link({ t })}"><span class="g">${TOPICS[t]}</span>${pill(x.due)}<span class="small num">${x.seen}/${x.all}</span>${I.next}</a>`; }).join("")}</div>`;
+const tile = (c, href, b, l, s) => `<a class="tile ${c} num" href="${href}">${I.out}<b>${b}</b><span>${l}<small>${s}</small></span></a>`;
 V.home = () => {
-  const s = stat(CARDS), d = S.diff(today(), exam()), nw = Math.min(s.fresh, P.settings.fresh), two = x => String(x).padStart(2, "0");
-  const a = Math.max(1, Math.ceil(s.fresh / Math.max(1, d - 1)));
-  const tip = d <= 0 ? "The exam date has passed. Change it in Settings." : s.fresh ? `${n(a, "new card")} a day will cover these before the exam` : s.due ? `${n(s.due, "review")} left for today` : "All done for today. Well done!";
-  const cell = (i, l, t, w = "") => `<div class="${w}"><span class="dot">${i}</span><span><span class="lab">${l}</span><strong class="num">${t}</strong></span></div>`;
-  return `<header class="band"><span class="badge" aria-hidden="true">${I.cards}</span><h1>FLASHYY</h1><span class="date"><b class="num">${two(new Date().getDate())}</b>${nice(today(), { month: "short" }).toUpperCase()}</span></header>
-  <div class="cols"><div><section class="hero"><p class="lab">TODAY'S CARDS</p><div class="count"><div><b>${two(s.due)}</b><span class="lab">REVIEW</span></div><i></i><div><b>${two(nw)}</b><span class="lab">NEW</span></div></div>
-  ${bar(s)}<div class="ends num"><div><span class="lab">STUDIED</span><strong>${n(s.seen, "card")}</strong></div><div><span class="lab">LEFT</span><strong>${n(s.fresh, "card")}</strong></div></div>
-  <div class="cells">${cell(I.flag, "EXAM", d > 0 ? n(d, "day") : "Over")}${cell(I.star, "STRONG", `${s.strong} of ${s.all}`)}${cell(I.talk, "TODAY", tip, "w")}</div>
-  <a class="btn" href="${link({})}">Study everything mixed</a></section>
-  ${s.seen ? "" : '<a class="help" href="#/settings/help">New here? See how it works</a>'}
-  ${MONTHS.length ? `<a class="panel" href="#/m/${MONTHS[0]}/quick"><span class="g"><span class="lab">QUICK READ</span><strong>${monthName(MONTHS[0])} on one page</strong></span><span class="pg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>` : ""}
-  </div><div>
-  <h2>Months</h2><div class="months">${MONTHS.map(m => { const x = stat(pick({ m })); return `<a class="month" href="#/m/${m}"><div class="hd">${monthName(m)}${pill(x.due)}</div>${bar(x)}<div class="small num">${x.seen} of ${x.all} studied, ${x.strong} strong</div></a>`; }).join("")}</div>
-  <h2>Topics, all months</h2><div class="list">${Object.keys(TOPICS).map(t => { const c = pick({ t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="${link({ t })}"><span class="g">${TOPICS[t]}</span>${pill(x.due)}<span class="small num">${x.all}</span>${I.next}</a>`; }).join("")}</div></div></div>`;
+  const s = stat(CARDS), d = S.diff(today(), exam()), w = pick({ only: "weak" }).length, b = pick({ only: "saved" }).length;
+  const hi = s.due ? `You have ${n(s.due, "card")} to review today.` : s.fresh ? "Ready to learn some new cards?" : "All done for today. Well done!";
+  return `<header class="top"><span class="logo">flashyy</span><a class="ic" href="#/search" aria-label="Search">${I.search}</a><a class="ic" href="#/saved" aria-label="Saved cards">${I.mark}</a></header>
+  <h1 class="num">${hi}</h1>${chips()}
+  <div class="two"><div>${overview()}<div class="tiles">${tile("b", "#/settings", d > 0 ? n(d, "day") : "Over", "To the exam", d > 0 ? nice(exam(), { day: "numeric", month: "short", year: "numeric" }) : "Change the date")}${MONTHS[0] ? tile("g", `#/m/${MONTHS[0]}/quick`, "1 page", "Quick read", monthName(MONTHS[0])) : ""}${tile("w", "#/saved", w, "Weak cards", w ? "Study them again" : "None now")}${tile("b", "#/saved", b, "Bookmarks", b ? "Cards you kept" : "None yet")}</div>
+  ${s.seen ? "" : '<a class="help" href="#/settings/help">New here? See how it works</a>'}</div>
+  <div>${wheel()}<h2>Months</h2><div class="months">${MONTHS.map(m => { const x = stat(pick({ m })); return `<a class="month" href="#/m/${m}"><div class="hd">${monthName(m)}${pill(x.due)}</div>${bar(x)}<div class="small num">${x.seen} of ${x.all} studied, ${x.strong} strong</div></a>`; }).join("")}</div></div></div>${topicList()}`;
 };
 V.m = (m, t) => {
   if (!MONTHS.includes(m)) return V.home();
-  if (t === "quick") return `${top("#/m/" + m)}<h1>Quick read</h1><p class="sub">${monthName(m)}</p><div class="quick" style="margin-top:16px">${QUICK[m].map(s => `<section><h2>${TOPICS[s.topic]}</h2><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  if (t === "quick") return `${top("#/m/" + m)}<h1>Quick read</h1><p class="sub">${monthName(m)}</p><div class="quick">${QUICK[m].map(s => `<section><h2>${TOPICS[s.topic]}</h2><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`).join("")}</div>`;
   if (t && TOPICS[t]) { const cs = pick({ m, t }); return `${top("#/m/" + m)}<h1>${TOPICS[t]}</h1><p class="sub num">${monthName(m)}, ${n(cs.length, "card")}</p><div style="margin:18px 0">${studyBtn({ m, t }, cs)}</div>${cardList(cs)}`; }
-  const s = stat(pick({ m }));
-  return `${top("#/")}<h1>${monthName(m)}</h1>${SAMPLE[m] ? '<p class="sub">Sample cards</p>' : ""}${bar(s)}<p class="small num">${s.strong} strong, ${s.seen - s.strong} learning, ${s.fresh} new</p>
-  <div class="row2" style="margin-top:18px">${studyBtn({ m }, pick({ m }), "Study")}<a class="btn alt" href="#/m/${m}/quick">Quick read</a></div>
-  <h2>Topics</h2><div class="list">${Object.keys(TOPICS).map(t => { const c = pick({ m, t }); if (!c.length) return ""; const x = stat(c); return `<a class="item" href="#/m/${m}/${t}"><span class="g">${TOPICS[t]}</span>${pill(x.due)}<span class="small num">${x.seen}/${x.all}</span>${I.next}</a>`; }).join("")}</div>`;
+  return `${top("#/")}<h1>${monthName(m)}</h1>${SAMPLE[m] ? '<p class="sub">Sample cards</p>' : ""}${chips(m)}
+  <div class="two"><div>${overview(m)}<div class="tiles" style="grid-template-columns:1fr">${tile("g", `#/m/${m}/quick`, "Quick read", "The whole month on one page", "For last-minute revision")}</div></div><div>${wheel(m)}</div></div>${topicList(m)}`;
 };
 let query = "";
 const results = () => {
@@ -146,18 +157,18 @@ const homeOf = f => f.m && f.t ? `#/m/${f.m}/${f.t}` : f.m ? "#/m/" + f.m : f.on
 const inDays = k => k <= 0 ? "today" : k === 1 ? "1 day" : k < 60 ? k + " days" : Math.round(k / 30) + " months";
 V.study = () => {
   const back = homeOf(T.f), c = CARDS.find(x => x.id === T.q[0]);
-  const undo = T.past.length ? `<button class="ic" data-act="undo" aria-label="Undo last answer">${I.undo}</button>` : "";
+  const undo = T.past.length ? `<button class="ic lite" data-act="undo" aria-label="Undo last answer">${I.undo}</button>` : "";
   if (!c) {
     const left = pick(T.f);
-    return `<div class="top"><a class="ic" href="${back}" aria-label="Close">${I.close}</a><span style="flex:1"></span>${undo}</div><div style="margin:auto 0;text-align:center"><h1>${T.total ? "Session finished" : "Nothing due here"}</h1><p class="sub num">${T.total ? `${n(T.total, "card")} studied. You pressed Again ${n(T.again, "time")}.` : "You are up to date with these cards."}</p></div>
+    return `<div class="top"><a class="ic lite" href="${back}" aria-label="Close">${I.close}</a><span style="flex:1"></span>${undo}</div><div class="fin"><h1>${T.total ? "Session finished" : "Nothing due here"}</h1><p class="sub num">${T.total ? `${n(T.total, "card")} studied. You pressed Again ${n(T.again, "time")}.` : "You are up to date with these cards."}</p></div>
     <div><a class="btn" href="${back}">Done</a>${left.length ? `<button class="btn alt gap" data-act="extra">Study all ${left.length} again</button>` : ""}</div>`;
   }
   const r = rec(c.id), d = today();
   const when = k => inDays(S.diff(d, S.rate(r, k, d, exam(), 0).due));
-  return `<div class="top"><a class="ic" href="${back}" aria-label="Close">${I.close}</a><div class="prog" role="img" aria-label="${T.done} of ${T.total} finished"><i style="width:${100 * T.done / T.total}%"></i></div><span class="small num" style="min-width:52px;text-align:right">${T.done}/${T.total}</span>${undo}${markBtn(c)}</div>
-  <section class="face" data-act="flip"><span class="tag">${TOPICS[c.topic]}, ${monthName(c.month)}</span><div class="mid"><p class="q">${esc(c.q)}</p>
-  <div aria-live="polite">${T.open ? `<p class="a">${esc(c.a)}</p><div class="more" data-act="none">${T.more ? more(c) : '<button class="chip" data-act="more">More</button>'}</div>` : ""}</div></div></section>
-  ${T.open ? `<div class="rates">${["Again", "Hard", "Good", "Easy"].map((w, i) => `<button class="r${i + 1}" data-act="rate" data-r="${i + 1}">${w}<small class="num">${when(i + 1)}</small></button>`).join("")}</div>` : '<button class="btn" data-act="flip" style="min-height:62px">Show answer</button>'}
+  return `<div class="top"><a class="ic lite" href="${back}" aria-label="Close">${I.close}</a><div class="prog" role="img" aria-label="${T.done} of ${T.total} finished"><i style="width:${100 * T.done / T.total}%"></i></div><span class="small num" style="min-width:52px;text-align:right">${T.done}/${T.total}</span>${undo}${markBtn(c)}</div>
+  <section class="face" data-act="flip"><div class="qbox"><span class="tag">${TOPICS[c.topic]}, ${monthName(c.month)}</span><p class="q">${esc(c.q)}</p></div>
+  <div aria-live="polite">${T.open ? `<div class="abox"><p class="a">${esc(c.a)}</p><div class="more" data-act="none">${T.more ? more(c) : '<button class="chip" data-act="more">More</button>'}</div></div>` : ""}</div></section>
+  ${T.open ? `<div class="rates">${["Again", "Hard", "Good", "Easy"].map((w, i) => `<button class="r${i + 1}" data-act="rate" data-r="${i + 1}">${w}<small class="num">${when(i + 1)}</small></button>`).join("")}</div>` : '<button class="btn show" data-act="flip">Show answer<span class="ic">' + I.go + '</span></button>'}
   <p class="keys">${T.open ? "Keys 1 to 4 also work" : "The space bar also works"}</p>`;
 };
 let lastRate = 0;
@@ -198,7 +209,7 @@ function draw(keep) {
 function look() {
   const t = P.settings.theme, dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  $("meta[name=theme-color]").content = dark ? "#232520" : "#DEDACF";
+  $("meta[name=theme-color]").content = dark ? "#3B3B3C" : "#F6F5FA";
 }
 let tt;
 function toast(msg, label, fn) {
@@ -238,6 +249,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("a") && el.dataset.act !== "flip") return;
   const a = el.dataset.act;
   if (a === "flip" && T && !T.open) { T.open = true; draw(true); lastRate = Date.now(); }
+  else if (a === "topic") { topic = el.dataset.t; draw(true); $(`.wheel [data-t="${topic}"]`)?.focus({ preventScroll: true }); }
   else if (a === "more") { T.more = true; draw(true); }
   else if (a === "rate") rate(+el.dataset.r);
   else if (a === "undo") undo();
@@ -261,6 +273,7 @@ document.addEventListener("change", e => {
   s.t = Date.now(); save(); look(); draw(true);
 });
 document.addEventListener("keydown", e => {
+  const g = e.target.closest?.(".wheel g"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); topic = g.dataset.t; draw(true); $(`.wheel [data-t="${topic}"]`)?.focus({ preventScroll: true }); return; }
   if (route().page !== "study" || !T?.q.length || e.target.closest("a,button") && e.key !== "1" && e.key !== "2" && e.key !== "3" && e.key !== "4") return;
   if (!T.open && (e.key === " " || e.key === "Enter")) { e.preventDefault(); T.open = true; draw(true); }
   else if (T.open && /^[1-4]$/.test(e.key)) rate(+e.key);
