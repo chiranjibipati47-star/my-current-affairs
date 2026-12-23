@@ -1,0 +1,21 @@
+# Flashyy
+Personal OSSC CGL current affairs flashcard web app (plain HTML, CSS and JS) for GitHub Pages, in the repository `my-current-affairs`. The app name is Flashyy. The owner uses an Android phone and an iPad and has no laptop. Reply in short, simple English.
+
+## Rules
+- Never publish (push to the Pages branch) until the owner has seen screenshots and the card list, and said yes.
+- Do not read or change the owner's other repositories. All storage keys and cache names start with `my-current-affairs`.
+- Never rename the storage key `my-current-affairs:progress`, and never change or reuse a card id. Progress depends on both.
+- Flashcards only. No quizzes, no pictures.
+
+## Cards: data/YYYY-MM.json
+- About 100 to 150 cards a month, only what is useful for OSSC CGL. Odisha news comes first.
+- One-line question, one-line answer. Extra detail goes in `more`, in our own words.
+- Search the web for every fact, never write from memory. Prefer PIB, Odisha government and ministry sites, and use two sources when possible. Leave out anything not confirmed.
+- PDFs or coaching sites may only suggest which events to look up. Never copy their text, and never put a PDF in this repository.
+- `date` is the event date and `checked` is the day we verified it. Give a source date `d` only when it is known.
+- When a fact changes, update or remove the old card.
+- `quick` is the one-page Quick read. Keep it to about 30 to 40 short lines for a full month.
+- `sample: true` marks an unfinished month. Remove it when the month is complete.
+
+## After any change
+`python3 tools/build.py` checks the cards and sets the offline version. `node tools/test-srs.js` checks the scheduling.
